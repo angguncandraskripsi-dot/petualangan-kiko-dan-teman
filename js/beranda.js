@@ -21,8 +21,8 @@ const INFO={
   return card('<span class="lencana'+(won?' dapat':'')+'">'+badgeImage(code)+'</span>',name,won?'Sudah dapat!':'Bantu '+name+' dulu!')
  }).join('')+'</div>'],
  cara:()=>['Cara Main','<div class="kartu-deret">'
-  +card('<i class="kepala"></i>'+svg('ulang'),'Dengarkan cerita','Suku kata menyala saat dibaca.')
-  +card('<em class="panah-tanda">'+svg('lanjut')+'</em>','Ketuk panah','Lanjut ke kalimat berikutnya.')
+  +card('<i class="kepala"></i>','Anak membaca','Baca keras-keras. Ikuti yang menyala.')
+  +card('<em class="panah-tanda">'+svg('lanjut')+'</em>','Ibu guru ketuk panah','Setelah anak selesai membaca.')
   +card('<em class="tanda kuning-tanda">'+svg('jejak')+'</em><em class="tanda hijau-tanda">'+svg('suara')+'</em>','Pilih jalan','Ketuk satu papan.')
   +card('<em class="daun-kecil">Ki</em><em class="daun-kecil">ko</em>','Ketuk jawaban','Salah tidak apa-apa. Ada petunjuk.')+'</div>'],
  tujuan:()=>['Tujuan','<p>Membantu anak yang baru belajar membaca, bersama guru di kelas.</p><div class="kartu-deret tangga">'

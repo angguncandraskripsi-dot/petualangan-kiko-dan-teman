@@ -19,7 +19,7 @@ window.STORY = {
       "judul": "Di bawah pohon",
       "video": "assets/video/01-pembuka.mp4",
       "ulang": false,
-      "visual": "Tampilkan bingkai awal klip pembuka saat Kiko terlihat jelas sedang menangis di bawah pohon. Hentikan gerakan dan mulai narasi.",
+      "visual": "Tampilkan bingkai awal klip pembuka saat Kiko terlihat jelas sedang menangis di bawah pohon. Kiko tetap bergerak pelan selama anak membaca.",
       "kalimat": [
         {
           "teks": "Ini Kiko.",
@@ -71,7 +71,7 @@ window.STORY = {
       "judul": "Jejak atau suara?",
       "video": "assets/video/02-hilang.mp4",
       "ulang": false,
-      "visual": "Kiko sendirian di hutan. Jejak besar mengarah ke kiri. Telinganya menoleh ke kanan saat terdengar suara kucing dalam narasi.",
+      "visual": "Kiko sendirian di hutan. Jejak besar mengarah ke kiri. Telinganya menoleh ke kanan saat terdengar suara kucing.",
       "kalimat": [
         {
           "teks": "Kiko ada di hutan.",

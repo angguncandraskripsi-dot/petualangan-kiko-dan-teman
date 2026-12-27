@@ -66,14 +66,14 @@ function startGame(scene,at,done){
  })
  markSlot()
  if(kiko&&!kiko.walking)MAIN[code].mulai?.()
- say(g,t.perintah,code+'-perintah')
+ say(g,t.perintah)
  return true
 }
 // after (kalimat baca bersama dan hasil) menunggu tombol panah pada mode manual.
-// Kalimat mini game disimpan agar tombol Ulangi dan penutupan menu membacakan bagian yang sama.
+// Kalimat mini game disimpan agar tombol Ulangi dan penutupan menu menampilkan bagian yang sama.
 // delay memberi waktu gerak tampil lebih dulu.
-function say(g,k,key,after,delay=0){
- g.say=()=>speak(k,key,()=>{if(game===g&&after)turn(after)})
+function say(g,k,after,delay=0){
+ g.say=()=>speak(k,after)
  if(delay)later(g.say,delay);else g.say()
 }
 function markSlot(){
@@ -85,12 +85,12 @@ function pick(g,b,label){
  if(label===t.jawaban[g.step])place(g,b,label)
  else miss(g,b)
 }
-// Salah pertama: daun meredup dan petunjuk dibacakan. Salah kedua: daun yang benar berdenyut.
+// Salah pertama: daun meredup dan petunjuk tampil. Salah kedua: daun yang benar berdenyut.
 function miss(g,b){
- const t=scenes[id].tantangan,code=id.split('-')[0]
+ const t=scenes[id].tantangan
  g.wrong++;b.classList.add('redup');b.disabled=true
  if(g.wrong>1)for(const s of $('tantangan').querySelectorAll('.suku'))s.classList.toggle('tuntun',s.textContent===t.jawaban[g.step])
- say(g,t.petunjuk[g.step],code+'-petunjuk-'+(g.step+1))
+ say(g,t.petunjuk[g.step])
 }
 // Benar: daun terbang ke papan nama, lalu daun yang tadi meredup bisa dipilih lagi.
 function place(g,b,label){
@@ -113,7 +113,7 @@ function place(g,b,label){
   if(last){win(g);return}
   if(kiko&&!kiko.walking)MAIN[id.split('-')[0]].langkah?.()
   // Petunjuk lama sudah tidak berlaku; ganti dengan petunjuk suku kata berikutnya.
-  if(helped)say(g,t.petunjuk[g.step],id.split('-')[0]+'-petunjuk-'+(g.step+1))
+  if(helped)say(g,t.petunjuk[g.step])
  },500)
 }
 // Selesai: jawaban dibaca bersama, akibatnya terjadi di cerita, tiga jejak kaki didapat, lalu cerita berlanjut.
@@ -125,10 +125,10 @@ function win(g){
  const finish=()=>{
   if(kiko&&!kiko.walking)MAIN[code].hasil?.()
   reward()
-  if(t.pujian)say(g,t.pujian,code+'-pujian',close,1200)
+  if(t.pujian)say(g,t.pujian,close,1200)
   else{g.say=close;later(close,2000)}
  }
- if(t.baca)say(g,t.baca,code+'-baca',finish)
+ if(t.baca)say(g,t.baca,finish)
  else{g.say=finish;later(finish,900)}
 }
 function reward(){

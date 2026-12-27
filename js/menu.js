@@ -1,6 +1,6 @@
 'use strict'
 // Menu guru: satu tombol di kiri bawah membuka papan berisi Peta, Kembali, Lanjut, Layar penuh, dan Main baru.
-// Narasi berhenti selama menu atau peta terbuka, lalu dilanjutkan dari kalimat yang sama saat ditutup.
+// Cerita berhenti selama menu atau peta terbuka, lalu dilanjutkan dari kalimat yang sama saat ditutup.
 const menuBoard=$('papan-menu')
 function openMenu(){
  closeSound();stop();menuBoard.hidden=false;stage.classList.add('menu-buka')

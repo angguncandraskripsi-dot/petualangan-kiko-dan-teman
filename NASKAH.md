@@ -2,9 +2,9 @@
 
 ## Panduan membaca
 
-Setiap jalur memuat enam adegan dan empat tantangan. Putar klip, lanjutkan dengan gerakan berulang tokoh dan latar, lalu tampilkan teks di atas layar dan bacakan narasi secara otomatis. Layar pembuka berada di luar enam adegan setiap jalur. Di hutan dan sungai, simpan pilihan anak sebelum memberi tantangan. Setelah jawaban benar, berikan pujian dan poin jejak kaki, lalu putar klip tujuan. Jika anak keliru, bacakan petunjuk dan beri kesempatan lagi tanpa mengubah jalan pilihannya.
+Setiap jalur memuat enam adegan dan empat tantangan. Putar klip, lanjutkan dengan gerakan berulang tokoh dan latar, lalu tampilkan teks di atas layar. Kalimat tidak bersuara: anak membacanya keras-keras, lalu ibu guru mengetuk panah. Layar pembuka berada di luar enam adegan setiap jalur. Di hutan dan sungai, simpan pilihan anak sebelum memberi tantangan. Setelah jawaban benar, berikan pujian dan poin jejak kaki, lalu putar klip tujuan. Jika anak keliru, tampilkan petunjuk dan beri kesempatan lagi tanpa mengubah jalan pilihannya.
 
-Titik tengah (·) menandai batas suku kata. Tanda hubung pada kura-kura tetap ditulis. Tampilkan satu kalimat setiap kali. Narator membaca teks persis seperti di layar. Gunakan suara lembut untuk Kiko, beri jeda saat ia menunggu jawaban Ibu, lalu bacakan dialog pertemuan mereka dengan hangat. Bacakan perintah tantangan tanpa membacakan pilihan jawaban. Pada adegan pertama dan terakhir, pujian dan ajakan mencoba lagi merupakan dialog opsional.
+Titik tengah (·) menandai batas suku kata. Tanda hubung pada kura-kura tetap ditulis. Tampilkan satu kalimat setiap kali. Bagian Narator di bawah adalah seluruh teks adegan yang dibaca anak, bukan naskah rekaman. Pada adegan pertama dan terakhir, pujian dan ajakan mencoba lagi merupakan dialog opsional.
 
 ## Layar pembuka
 
@@ -18,7 +18,7 @@ Tampilkan judul Petualangan Kiko dan Teman dan tombol PLAY lewat HTML. Putar 01-
 
 ## 01 · Di bawah pohon
 
-Tampilkan bingkai awal klip pembuka saat Kiko terlihat jelas sedang menangis di bawah pohon. Kiko tetap bergerak pelan sambil narasi berjalan.
+Tampilkan bingkai awal klip pembuka saat Kiko terlihat jelas sedang menangis di bawah pohon. Kiko tetap bergerak pelan selama anak membaca.
 
 | Teks layar | Suku kata |
 |---|---|
@@ -41,7 +41,7 @@ Tampilkan bingkai awal klip pembuka saat Kiko terlihat jelas sedang menangis di 
 
 ## 02 · Jejak atau suara?
 
-Kiko sendirian di hutan. Jejak besar mengarah ke kiri. Telinganya menoleh ke kanan saat terdengar suara kucing dalam narasi.
+Kiko sendirian di hutan. Jejak besar mengarah ke kiri. Telinganya menoleh ke kanan saat terdengar suara kucing.
 
 | Teks layar | Suku kata |
 |---|---|

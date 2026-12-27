@@ -1,7 +1,7 @@
 'use strict'
 // Tangis Kiko terdengar terus selama gambarnya menangis (duduk atau berjalan) dan berhenti saat ia tidak menangis.
 // tangis.mp3 dan gerak/menangis.webp berasal dari detik yang sama di kiko-menangis.mp4, jadi bunyi diputar ulang
-// setiap putaran gambar dan isaknya jatuh pada gerak mulutnya. Bunyi mengecil selama narasi dibacakan.
+// setiap putaran gambar dan isaknya jatuh pada gerak mulutnya.
 const cry=sfxBank.tangis,CRY_LOOP=GERAK.menangis.n/12
 let cryTurn=-1
 function cryingSince(){
@@ -14,7 +14,7 @@ function cryingSince(){
 function cryTick(){
  const since=cryingSince()
  if(since===null){if(!cry.paused)cry.pause();cryTurn=-1;return}
- cry.volume=volume.efek*(audio.paused?.4:.15)
+ cry.volume=volume.efek*.4
  const time=(performance.now()-since)/1000,turn=since+':'+Math.floor(time/CRY_LOOP)
  if(turn===cryTurn)return
  cryTurn=turn;cry.currentTime=time%CRY_LOOP;cry.play().catch(()=>{})

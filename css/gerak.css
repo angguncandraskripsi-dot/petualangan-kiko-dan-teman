@@ -31,7 +31,6 @@
 #papan-menu button { flex-direction: column; gap: 6px; width: 190px; height: 156px; padding: 10px 0 14px; border-radius: 32px; font-size: 34px; }
 #papan-menu svg { width: 64px; height: 64px; }
 #baru { color: #7a1f0f; }
-#ulangi.berbunyi { color: #075d50; background: #cbf4dd; box-shadow: 0 9px #49290e, inset 0 -9px #89cbaf, inset 0 6px #fff; }
 #pilih { position: absolute; inset: 0; display: none; pointer-events: none; }
 #panggung.memilih #pilih { display: block; }
 #panggung.memilih #lanjut { visibility: hidden; }
@@ -101,14 +100,14 @@
 @keyframes daun { from { translate: 0 0; rotate: 0deg; } to { translate: -260px 1300px; rotate: 720deg; } }
 @keyframes kilau { 0%, 100% { opacity: 0; translate: -60px 0; } 50% { opacity: 1; translate: 60px 0; } }
 
-/* Panel suara: penggeser tegak Cerita, Efek, Latar (ketuk di batang atau geser). */
+/* Panel suara: penggeser tegak Menu, Efek, Latar (ketuk di batang atau geser). */
 #ulang.terbuka { color: #3b2410; background: #ffd84a; }
 #papan-suara { position: absolute; right: 204px; bottom: 30px; display: flex; align-items: flex-end; gap: 22px; padding: 18px 26px; border-radius: 40px; background: #3b2410e6; border: 6px solid #2a170a; animation: naik .25s ease-out; }
 /* Ulangi kalimat: tombol tersendiri di pojok kanan atas, di samping teks cerita. */
 #ulangi { position: absolute; top: 34px; right: 36px; width: 140px; padding: 0; border-radius: 50%; color: #fff3d6; background: #3b2410b8; border-color: #2a170a; box-shadow: 0 7px #1d0f0599, inset 0 -7px #2a170acc, inset 0 5px #7a5230; }
 #ulangi svg { width: 72px; height: 72px; }
 #atas { padding-left: 200px; padding-right: 200px; }
-.geser { display: flex; flex-direction: column; align-items: center; gap: 10px; color: #fff3d6; font-size: 32px; font-weight: 800; }
+.geser:not([hidden]) { display: flex; flex-direction: column; align-items: center; gap: 10px; color: #fff3d6; font-size: 32px; font-weight: 800; }
 .geser input { writing-mode: vertical-lr; direction: rtl; appearance: none; width: 120px; height: 300px; margin: 0; border-radius: 60px; cursor: pointer;
   background: linear-gradient(to top, #ffd84a var(--isi), #6b4a2a var(--isi)) center / 44px 100% no-repeat; }
 .geser input::-webkit-slider-thumb { appearance: none; width: 96px; height: 96px; border-radius: 50%; background: #fff3d6; border: 8px solid #2a170a; box-shadow: 0 5px #1d0f0599; }

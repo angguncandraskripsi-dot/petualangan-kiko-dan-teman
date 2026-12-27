@@ -12,7 +12,7 @@ for(const w of loadWaits)w.then(()=>{if(++loaded===loadWaits.length)stage.datase
 // Menutup menu awal, menampilkan bar, lalu menjalankan start (adegan 1, lanjutan, atau tempat di peta).
 function enterStory(start){
  if(stage.classList.contains('memuat'))return
- closeSound();stage.classList.add('memuat');openingFrom(-1.5)
+ closeSound();stopMenuVoice();stage.classList.add('memuat');openingFrom(-1.5)
  const begin=performance.now()
  function step(){
   const time=performance.now()-begin,part=Math.min(time/LAMA_MUAT,loaded/loadWaits.length)

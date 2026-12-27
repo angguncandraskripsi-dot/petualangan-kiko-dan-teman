@@ -1,7 +1,6 @@
 'use strict'
 // Alur cerita: kalimat berganti lewat tombol panah atau otomatis (maju.js), lalu anak memilih cabang.
 let id=STORY.awal,line=0,trail=[],session=0,track=0,timer,autoTimer,glow=0,leaving=false
-const audio=new Audio()
 // Tempo untuk pembaca pemula: sorotan per suku kata, kalimat utuh menyala, lalu jeda.
 const JEDA=2000,PER_SUKU=550,UTUH=700
 function notice(msg){
@@ -10,8 +9,6 @@ function notice(msg){
 }
 function stop(){
  ++track;dropTurn();clearTimeout(autoTimer);cancelAnimationFrame(glow)
- audio.onended=audio.onerror=audio.onloadedmetadata=null;audio.pause()
- $('ulangi').classList.remove('berbunyi')
  $('teks').querySelector('.aktif')?.classList.remove('aktif')
 }
 function later(fn,ms){clearTimeout(autoTimer);autoTimer=setTimeout(fn,ms)}
@@ -34,7 +31,7 @@ function fitLine(box){
  const room=box.clientWidth,need=box.scrollWidth
  if(need>room)box.style.fontSize=Math.max(64,Math.floor(96*room/need))+'px'
 }
-// Sorot suku kata merata sepanjang durasi (rekaman atau perkiraan waktu baca).
+// Sorot suku kata merata sepanjang perkiraan waktu baca.
 function sweep(parts,token,seconds,clock,done){
  let active=-1
  function step(){
@@ -46,32 +43,21 @@ function sweep(parts,token,seconds,clock,done){
  }
  step()
 }
-// Papan pilihan muncul sendiri setelah kalimat terakhir, karena papannya sudah menunggu ketukan.
+// Papan pilihan muncul sendiri setelah kalimat terakhir selesai menyala, karena papannya sudah menunggu ketukan.
 function read(){
- speak(scenes[id].kalimat[line],id.split('-')[0]+'-'+String(line+1).padStart(2,'0'),()=>(choicesHere()?later:turn)(next,JEDA-UTUH))
+ const k=scenes[id].kalimat[line]
+ if(choicesHere())speak(k,null,()=>later(next,JEDA-UTUH));else speak(k,next,null,JEDA-UTUH)
 }
-// Menampilkan dan membacakan satu kalimat (cerita atau mini game), lalu memanggil done.
-function speak(k,key,done){
+// Menampilkan satu kalimat (cerita atau mini game) untuk dibaca anak. Suku kata menyala sebagai penuntun, tanpa suara.
+// after: langkah berikutnya, dijalankan lewat tombol panah (maju.js); done: dijalankan setelah semua suku kata menyala.
+function speak(k,after,done,ms=0){
  stop()
- const token=track,parts=writeLine(k)
- const finish=()=>{
-  if(track!==token)return
-  $('ulangi').classList.remove('berbunyi');$('teks').classList.add('utuh')
-  later(()=>{$('teks').classList.remove('utuh');done()},UTUH)
- }
- function silent(){
-  if(track!==token)return
-  const start=performance.now(),seconds=parts.length*PER_SUKU/1000+.4
-  sweep(parts,token,seconds,()=>(performance.now()-start)/1000,finish)
- }
- audio.onerror=silent
- audio.onloadedmetadata=()=>{
-  if(track!==token)return
-  $('ulangi').classList.add('berbunyi')
-  audio.play().then(()=>sweep(parts,token,Math.max(.5,audio.duration-.3),()=>audio.currentTime,()=>{})).catch(silent)
- }
- audio.onended=finish
- audio.src='assets/audio/narasi/'+key+'.mp3'
+ const token=track,parts=writeLine(k),start=performance.now()
+ if(after)offer(after,ms)
+ sweep(parts,token,parts.length*PER_SUKU/1000+.4,()=>(performance.now()-start)/1000,()=>{
+  $('teks').classList.add('utuh')
+  later(()=>{$('teks').classList.remove('utuh');readDone();done?.()},UTUH)
+ })
 }
 // Papan yang tampil setelah kalimat terakhir, atau null bila cerita langsung berlanjut.
 // Adegan 1 berakhir dengan ajakan, jadi anak menjawab sendiri lewat papan MAU!.

@@ -1,6 +1,6 @@
 # Petualangan Kiko dan Teman
 
-Cerita digital bergamifikasi untuk anak yang baru belajar membaca, dirancang untuk SMARTBOARD kelas (1920×1080). Anak mengetuk PLAY, memilih cerita (Mudah, Sedang, atau Susah), mengikuti teks bersuku kata yang menyala, memilih jalan cerita, dan membantu tokohnya. Cerita Mudah, "Bantu Kiko Pulang", sudah bisa dimainkan. Cerita Bebek (Sedang) dan Bubu (Susah) baru berupa naskah dan belum bisa dimainkan.
+Cerita digital bergamifikasi untuk anak yang baru belajar membaca, dirancang untuk SMARTBOARD kelas (1920×1080). Anak mengetuk PLAY, memilih cerita (Mudah, Sedang, atau Susah), membaca teks bersuku kata yang menyala, memilih jalan cerita, dan membantu tokohnya. Cerita Mudah, "Bantu Kiko Pulang", sudah bisa dimainkan. Cerita Bebek (Sedang) dan Bubu (Susah) baru berupa naskah dan belum bisa dimainkan.
 
 **Coba langsung:** https://angguncandraskripsi-dot.github.io/petualangan-kiko-dan-teman/
 
@@ -13,7 +13,7 @@ Unduh repo ini (Code → Download ZIP), ekstrak, lalu buka `index.html` di Chrom
 - `index.html`, `story.js` (naskah dan data cerita), `css/`, `js/`, `assets/`
 - `NASKAH.md`: naskah cerita lengkap dengan versi suku kata
 
-Status: purwarupa dalam pengembangan untuk penelitian skripsi (model ADDIE). Narasi rekaman belum dipasang; animasi tokoh dan efek suara masih disempurnakan.
+Status: purwarupa dalam pengembangan untuk penelitian skripsi (model ADDIE). Kalimat cerita sengaja tanpa suara: anak yang membaca, lalu guru mengetuk panah (atau menekan spasi). Animasi tokoh dan efek suara masih disempurnakan.
 
 ## Kredit aset
 
