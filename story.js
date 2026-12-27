@@ -2,6 +2,13 @@
 window.STORY = {
   "judul": "Bantu Kiko Pulang",
   "awal": "pembuka",
+  "seruan": {
+    "belum": "Coba lagi, yuk!",
+    "belumKalimat": "Hampir bisa! Coba lagi, yuk!",
+    "tuntun": "Semangat! Baca yang ini!",
+    "benar": "Luar biasa! Kamu bisa!",
+    "tamat": "Kamu bisa baca!"
+  },
   "adegan": {
     "pembuka": {
       "judul": "Bantu Kiko Pulang",
@@ -124,6 +131,7 @@ window.STORY = {
           "Ki",
           "ko"
         ],
+        "bacaan": "Ki·ko",
         "petunjuk": [
           {
             "teks": "Cari Ki, awal nama Kiko.",
@@ -201,6 +209,7 @@ window.STORY = {
         "jawaban": [
           "kaki"
         ],
+        "bacaan": "ka·ki",
         "petunjuk": [
           {
             "teks": "Baca ka, lalu ki.",
@@ -274,6 +283,7 @@ window.STORY = {
         "jawaban": [
           "Bubu"
         ],
+        "bacaan": "Bu·bu",
         "petunjuk": [
           {
             "teks": "Baca Bu, lalu bu.",
@@ -347,6 +357,7 @@ window.STORY = {
           "ru",
           "mah"
         ],
+        "bacaan": "ru·mah",
         "petunjuk": [
           {
             "teks": "Cari ru, awal kata rumah.",
@@ -424,6 +435,7 @@ window.STORY = {
         "jawaban": [
           "Kura-kura tidur."
         ],
+        "bacaan": "Ku·ra-ku·ra ti·dur.",
         "petunjuk": [
           {
             "teks": "Lho, Kura-kura tidur!",
@@ -493,6 +505,7 @@ window.STORY = {
         "jawaban": [
           "Kuda nil bersin."
         ],
+        "bacaan": "Ku·da nil ber·sin.",
         "petunjuk": [
           {
             "teks": "Hidung kuda nil gatal.",

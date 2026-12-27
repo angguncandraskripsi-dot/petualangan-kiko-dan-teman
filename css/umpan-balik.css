@@ -1,0 +1,17 @@
+/* Kotak umpan balik di kanan papan jawaban dan daftar bacaan di ringkasan (js/umpan-balik.js) */
+.bintang-kata { flex: none; background: #ffd84a; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+#tantangan .umpan { position: absolute; right: 36px; top: 214px; z-index: 3; display: flex; align-items: center; gap: 20px; padding: 16px 30px 22px 20px; border: 7px solid #4a2a10; border-radius: 40px; background: #fff8df; box-shadow: 0 10px #4a2a10; color: #4a2a10; font: 800 64px/1.12 Baca, sans-serif; white-space: nowrap; transform-origin: 100% 50%; animation: tumbuh .4s cubic-bezier(.3, 1.6, .5, 1) both; }
+#tantangan .umpan p { margin: 0; }
+#tantangan .umpan i { flex: none; width: 116px; height: 116px; border: 6px solid #4a2a10; border-radius: 50%; background: #fff center / cover; }
+#tantangan .umpan.benar { background: #ffe37a; }
+#tantangan .umpan.benar .bintang-kata { width: 104px; height: 104px; background: #f08c00; }
+
+.ringkasan h3 { margin: 0; font: 800 64px/1.1 Baca, sans-serif; }
+.ringkasan .bacaan { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; font: 800 64px/1.1 Baca, sans-serif; }
+.ringkasan .bacaan span { display: flex; align-items: center; gap: 10px; padding: 10px 16px 14px; border: 6px solid #1d5220; border-radius: 26px; background: #2f7d32; color: #fff; white-space: nowrap; }
+.ringkasan .bacaan .lagi { border: 6px dashed #d98200; background: #fff; color: #4a2a10; }
+.ringkasan .bacaan .lagi svg { width: 50px; height: 50px; color: #d98200; }
+.ringkasan .bacaan .bintang-kata { width: 56px; height: 56px; }
+
+/* Kertas warna-warni (js/konfeti.js) */
+#cerita > .konfeti { position: absolute; inset: 0; pointer-events: none; }

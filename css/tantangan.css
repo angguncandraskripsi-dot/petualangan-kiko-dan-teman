@@ -3,7 +3,7 @@
 #tantangan .papan-nama { position: absolute; left: 50%; top: 220px; translate: -50% 0; display: flex; gap: 20px; padding: 26px 34px 34px; border: 8px solid #4a2a10; border-radius: 34px; background: repeating-linear-gradient(0deg, #b47637 0 60px, #a8692f 60px 64px); box-shadow: 0 12px #4a2a10; animation: turun .6s cubic-bezier(.3, 1.6, .5, 1) both; }
 #tantangan .papan-nama span { display: grid; place-items: center; min-width: 220px; height: 170px; border: 7px dashed #ffe9b8; border-radius: 26px; background: #4a2a1066; font: 800 128px/1 Baca, sans-serif; color: #3a2108; }
 #tantangan .papan-nama .isi:only-child { padding: 0 36px; }
-#tantangan .papan-nama.kalimat { top: 190px; padding: 18px 30px 26px; }
+#tantangan .papan-nama.kalimat { left: 43%; top: 190px; padding: 18px 30px 26px; }
 #tantangan .papan-nama.kalimat span { min-width: 700px; height: 130px; font-size: 80px; white-space: nowrap; }
 #tantangan .papan-nama .giliran { border-color: #ffd84a; background: #ffd84a40; animation: denyut 1.6s ease-in-out infinite; }
 #tantangan .papan-nama .isi { border: 7px solid #4a2a10; background: #fff8df; }
@@ -37,10 +37,12 @@
 .lencana.dapat i { border-color: #f0a500; filter: none; box-shadow: 0 0 0 6px #ffd84a; }
 .lencana.dapat:after { content: ""; position: absolute; right: -16px; bottom: -10px; width: 64px; height: 64px; background: #ffb81c; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
 #tantangan .lencana-baru { position: absolute; left: 960px; top: 500px; width: 260px; height: 260px; margin-left: -130px; animation: lencana 2s ease-in-out both; }
-.ringkasan { position: absolute; left: 60px; top: 220px; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 20px 40px 34px; border: 8px solid #4a2a10; border-radius: 40px; background: #fff8df; box-shadow: 0 12px #4a2a10; color: #4a2a10; pointer-events: none; animation: tumbuh .5s cubic-bezier(.3, 1.6, .5, 1) both; }
-.ringkasan .jumlah { display: flex; align-items: center; gap: 20px; font: 800 96px/1 Baca, sans-serif; font-variant-numeric: tabular-nums; }
-.ringkasan .jumlah svg { width: 96px; height: 96px; }
-.ringkasan .deret { display: flex; gap: 26px; }
+.ringkasan { position: absolute; left: 40px; top: 204px; width: 930px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 18px 12px 28px; border: 8px solid #4a2a10; border-radius: 40px; background: #fff8df; box-shadow: 0 12px #4a2a10; color: #4a2a10; pointer-events: none; animation: tumbuh .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+.ringkasan .hadiah { display: flex; align-items: center; gap: 30px; }
+.ringkasan .hadiah .lencana { width: 104px; height: 104px; }
+.ringkasan .hadiah .lencana.dapat:after { width: 48px; height: 48px; right: -10px; }
+.ringkasan .jumlah { display: flex; align-items: center; gap: 16px; font: 800 72px/1 Baca, sans-serif; font-variant-numeric: tabular-nums; }
+.ringkasan .jumlah svg { width: 84px; height: 84px; }
 .ringkasan .lencana.dapat { animation: tumbuh .5s cubic-bezier(.3, 1.6, .5, 1) var(--tunda) both; }
 
 @keyframes turun { from { opacity: 0; translate: -50% -80px; } }

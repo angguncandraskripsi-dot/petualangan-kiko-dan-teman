@@ -17,6 +17,8 @@ function readDone(){
  waiting.read=true
  if(automatic)turnTimer=setTimeout(proceed,waiting.ms)
 }
+// Suara kalimat sedang diputar: mode otomatis menunggu sampai readDone dipanggil lagi. Panah mode manual tetap ada.
+function holdTurn(){if(waiting)waiting.read=false;if(automatic)clearTimeout(turnTimer)}
 function dropTurn(){clearTimeout(turnTimer);waiting=null;$('maju').hidden=true}
 function proceed(){const w=waiting;if(!w)return;stop();w.fn()}
 function setMode(on){

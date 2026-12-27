@@ -8,7 +8,7 @@ function notice(msg){
  if(msg)timer=setTimeout(()=>$('pesan').textContent='',3300)
 }
 function stop(){
- ++track;dropTurn();clearTimeout(autoTimer);cancelAnimationFrame(glow)
+ ++track;dropTurn();dropVoice();clearTimeout(autoTimer);cancelAnimationFrame(glow)
  $('teks').querySelector('.aktif')?.classList.remove('aktif')
 }
 function later(fn,ms){clearTimeout(autoTimer);autoTimer=setTimeout(fn,ms)}
@@ -31,12 +31,12 @@ function fitLine(box){
  const room=box.clientWidth,need=box.scrollWidth
  if(need>room)box.style.fontSize=Math.max(64,Math.floor(96*room/need))+'px'
 }
-// Sorot suku kata merata sepanjang perkiraan waktu baca.
-function sweep(parts,token,seconds,clock,done){
+// Sorot suku kata merata sepanjang perkiraan waktu baca, atau tepat pada detik mulainya (starts) bila ada suaranya.
+function sweep(parts,token,seconds,clock,done,starts){
  let active=-1
  function step(){
   if(track!==token)return
-  const t=clock(),next=Math.min(parts.length-1,Math.floor(t/seconds*parts.length))
+  const t=clock(),next=starts?starts.findLastIndex(s=>s<=t):Math.min(parts.length-1,Math.floor(t/seconds*parts.length))
   if(next!==active){parts[active]?.classList.remove('aktif');parts[next]?.classList.add('aktif');active=next}
   if(t<seconds)glow=requestAnimationFrame(step)
   else{parts[active]?.classList.remove('aktif');done()}
@@ -45,19 +45,21 @@ function sweep(parts,token,seconds,clock,done){
 }
 // Papan pilihan muncul sendiri setelah kalimat terakhir selesai menyala, karena papannya sudah menunggu ketukan.
 function read(){
- const k=scenes[id].kalimat[line]
- if(choicesHere())speak(k,null,()=>later(next,JEDA-UTUH));else speak(k,next,null,JEDA-UTUH)
+ const k=scenes[id].kalimat[line],key=id.split('-')[0]+'-'+String(line+1).padStart(2,'0')
+ if(choicesHere())speak(k,key,null,()=>later(next,JEDA-UTUH));else speak(k,key,next,null,JEDA-UTUH)
 }
 // Menampilkan satu kalimat (cerita atau mini game) untuk dibaca anak. Suku kata menyala sebagai penuntun, tanpa suara.
+// key: nama suara kalimat itu, yang berbunyi selama tombol pengeras suara menyala (suara-kalimat.js).
 // after: langkah berikutnya, dijalankan lewat tombol panah (maju.js); done: dijalankan setelah semua suku kata menyala.
-function speak(k,after,done,ms=0){
+function speak(k,key,after,done,ms=0){
  stop()
  const token=track,parts=writeLine(k),start=performance.now()
  if(after)offer(after,ms)
- sweep(parts,token,parts.length*PER_SUKU/1000+.4,()=>(performance.now()-start)/1000,()=>{
+ const finish=()=>{
   $('teks').classList.add('utuh')
   later(()=>{$('teks').classList.remove('utuh');readDone();done?.()},UTUH)
- })
+ }
+ if(!offerVoice(k,key,parts,token,finish))sweep(parts,token,parts.length*PER_SUKU/1000+.4,()=>(performance.now()-start)/1000,finish)
 }
 // Papan yang tampil setelah kalimat terakhir, atau null bila cerita langsung berlanjut.
 // Adegan 1 berakhir dengan ajakan, jadi anak menjawab sendiri lewat papan MAU!.
@@ -122,7 +124,7 @@ let shownPlace=''
 function showScene(back=false){
  const seq=++session,home=id===STORY.awal,place=home?'':placeOf(id)
  const cut=!home&&shownPlace&&place!==shownPlace?'gelap':'sekilas'
- stop();endGame();sfxStopAll();stage.classList.add(cut);if(cut==='gelap')sfx('swoosh',.45)
+ stop();endGame();clearConfetti();cheer.pause();sfxStopAll();stage.classList.add(cut);if(cut==='gelap')sfx('swoosh',.45)
  setTimeout(()=>{if(seq===session){shownPlace=place;draw(seq,home,back)}},home?0:cut==='gelap'?700:220)
 }
 function draw(seq,home,back){

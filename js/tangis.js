@@ -14,7 +14,7 @@ function cryingSince(){
 function cryTick(){
  const since=cryingSince()
  if(since===null){if(!cry.paused)cry.pause();cryTurn=-1;return}
- cry.volume=volume.efek*.4
+ cry.volume=volume.efek*.4*quiet()
  const time=(performance.now()-since)/1000,turn=since+':'+Math.floor(time/CRY_LOOP)
  if(turn===cryTurn)return
  cryTurn=turn;cry.currentTime=time%CRY_LOOP;cry.play().catch(()=>{})

@@ -2,7 +2,15 @@
 
 ## Panduan membaca
 
-Setiap jalur memuat enam adegan dan empat tantangan. Putar klip, lanjutkan dengan gerakan berulang tokoh dan latar, lalu tampilkan teks di atas layar. Kalimat tidak bersuara: anak membacanya keras-keras, lalu ibu guru mengetuk panah. Layar pembuka berada di luar enam adegan setiap jalur. Di hutan dan sungai, simpan pilihan anak sebelum memberi tantangan. Setelah jawaban benar, berikan pujian dan poin jejak kaki, lalu putar klip tujuan. Jika anak keliru, tampilkan petunjuk dan beri kesempatan lagi tanpa mengubah jalan pilihannya.
+Setiap jalur memuat enam adegan dan empat tantangan. Putar klip, lanjutkan dengan gerakan berulang tokoh dan latar, lalu tampilkan teks di atas layar. Kalimat tidak berbunyi sendiri: anak membacanya keras-keras, lalu ibu guru mengetuk panah. Tombol pengeras suara awalnya mati; bila dinyalakan, kalimat yang tampil dan berikutnya dibacakan sampai dimatikan. Layar pembuka berada di luar enam adegan setiap jalur. Di hutan dan sungai, simpan pilihan anak sebelum memberi tantangan. Setelah jawaban benar, berikan pujian dan poin jejak kaki, lalu putar klip tujuan. Jika anak keliru, tampilkan petunjuk dan beri kesempatan lagi tanpa mengubah jalan pilihannya.
+
+Umpan balik saat mini game tampil di kotak kecil di kanan papan jawaban, sama untuk semua tantangan:
+
+- Pertama kali keliru: "Itu kuku. Coba lagi, yuk!" (menyebut pilihan anak). Untuk jawaban berupa kalimat: "Hampir bisa! Coba lagi, yuk!"
+- Kedua kali keliru: "Semangat! Baca yang ini!" dan jawaban yang benar menyala.
+- Benar: "Luar biasa! Kamu bisa!" dengan kertas warna-warni.
+
+Di akhir cerita, papan "Kamu bisa baca!" memuat bacaan dari mini game yang selesai. Bintang berarti langsung benar. Tanda ulang dengan suku kata berarti tadi dibantu; ajak anak membacanya sekali lagi.
 
 Titik tengah (·) menandai batas suku kata. Tanda hubung pada kura-kura tetap ditulis. Tampilkan satu kalimat setiap kali. Bagian Narator di bawah adalah seluruh teks adegan yang dibaca anak, bukan naskah rekaman. Pada adegan pertama dan terakhir, pujian dan ajakan mencoba lagi merupakan dialog opsional.
 
@@ -204,7 +212,7 @@ Kiko melompat ke batu. Sepasang mata terbuka. Kuda Nil bersin dan melontarkan Ki
 
 ## 06 · Kiko pulang
 
-Di desa, Ibu menempel poster dengan gambar Kiko yang jelek, berkumis miring dan bertelinga tidak sama besar. Tulisan dua baris “DI CARI” dan “KIKO” ditambahkan lewat HTML. Kiko tertawa lalu melompat kecil ke pelukan Ibu. Tampilkan poin, lencana, dan MAIN LAGI.
+Di desa, Ibu menempel poster dengan gambar Kiko yang jelek, berkumis miring dan bertelinga tidak sama besar. Tulisan dua baris “DI CARI” dan “KIKO” ditambahkan lewat HTML. Kiko tertawa lalu melompat kecil ke pelukan Ibu. Tampilkan papan “Kamu bisa baca!”, poin, lencana, dan MAIN LAGI.
 
 | Teks layar | Suku kata |
 |---|---|

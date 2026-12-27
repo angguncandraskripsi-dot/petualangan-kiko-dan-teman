@@ -5,7 +5,7 @@ const SIMPAN='kiko-simpan'
 // Adegan 1 tidak disimpan, supaya PLAY yang tidak sengaja diketuk tidak menghapus simpanan lama.
 function saveProgress(){
  if(id===STORY.awal||id===scenes[STORY.awal].pilihan.PLAY)return
- localStorage.setItem(SIMPAN,JSON.stringify({id,trail,solved:[...solved]}))
+ localStorage.setItem(SIMPAN,JSON.stringify({id,trail,solved:[...solved],helped:[...helped]}))
 }
 function savedProgress(){
  const s=JSON.parse(localStorage.getItem(SIMPAN)||'null')
@@ -15,5 +15,6 @@ function clearProgress(){localStorage.removeItem(SIMPAN)}
 function continueStory(){
  const s=savedProgress();if(!s)return
  trail=s.trail;resetSolved();for(const k of s.solved)solved.add(k)
+ for(const k of s.helped||[])helped.add(k)
  id=s.id;line=0;leaving=false;showScene()
 }

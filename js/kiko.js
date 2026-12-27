@@ -282,8 +282,8 @@ const PAPAN={
  '03a-bebek':[[1680,600]],
  '03b-bubu':[[1640,600]],
  '04-sungai':[[700,900],[1420,900]],
- // Adegan 6: di depan semak kiri, supaya tidak menutupi Kiko dan Ibu yang berpelukan di kanan.
- '06-desa':[[560,560]]
+ // Adegan 6: di bawah papan ringkasan, supaya tidak menutupi Kiko dan Ibu yang berpelukan di kanan.
+ '06-desa':[[640,770]]
 }
 const images=[ibu,...[...places.map(n=>n+'.png'),'hutan-jalan.png','langkah.webp','langkah-tenang.webp','poster-kiko.png',...Object.keys(GERAK).filter(n=>!GERAK[n].lembar).map(n=>'gerak/'+n+'.webp')].map(file=>{
  const img=new Image();img.src=root+file;return img

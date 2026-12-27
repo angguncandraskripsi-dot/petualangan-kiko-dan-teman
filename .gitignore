@@ -10,3 +10,7 @@
 /PROMPT_GEMINI.md
 /graphify-out/
 node_modules/
+
+# Kunci API tidak boleh ikut terunggah.
+.env
+.env.*
