@@ -1,0 +1,13 @@
+/* Tombol panah ke kalimat berikutnya (js/maju.js): hanya gambar, di samping tombol Pengaturan.
+   Letaknya di baris paling bawah supaya tidak menutupi tokoh, misalnya hidung kuda nil di adegan 5b. */
+#maju { position: absolute; right: 212px; bottom: 28px; width: 164px; height: 164px; padding: 0 0 8px; border-radius: 50%; animation: maju-muncul .3s cubic-bezier(.3, 1.6, .5, 1), denyut 1.6s ease-in-out .5s infinite; }
+/* Panel Pengaturan memakai tempat yang sama. */
+#panggung:has(#ulang.terbuka) #maju { visibility: hidden; }
+#maju svg { width: 100px; height: 100px; }
+/* Pilihan Manual / Otomatis di panel Pengaturan */
+#mode { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-left: 26px; border-left: 5px solid #7a5230; color: #fff3d6; font-size: 32px; font-weight: 800; }
+#mode button { width: 270px; height: 144px; padding: 0 0 6px; flex-direction: column; gap: 6px; border-radius: 34px; font-size: 40px; }
+#mode svg { width: 54px; height: 54px; }
+#mode button[aria-pressed="true"] { background: #ffd84a; box-shadow: 0 9px #49290e, inset 0 -9px #ec8c12, inset 0 6px #ffed91; }
+#mode button[aria-pressed="false"] { opacity: .72; }
+@keyframes maju-muncul { from { opacity: 0; scale: .3; } }

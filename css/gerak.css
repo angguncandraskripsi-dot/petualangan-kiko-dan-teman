@@ -1,0 +1,192 @@
+/* Tata letak v03: gambar penuh, teks di atas, papan pilihan di dalam adegan, layar selalu bergerak. */
+#dunia { background-size: 100% 100%; background-position: center; background-repeat: no-repeat; }
+#dunia.adegan { animation: kamera 16s ease-in-out infinite alternate; transform-origin: 50% 70%; }
+#pentas { position: absolute; inset: 0; }
+#pentas img, .sprite, .actor, .bayang, .poster, .batu, .buih, .jejak, .semak, .daun, .kilau, #pesan { position: absolute; }
+#pentas img { filter: drop-shadow(0 5px 1px #4c30131f); }
+#cerita { pointer-events: none; }
+#cerita > * { pointer-events: auto; }
+
+/* Teks cerita di atas layar */
+#atas { position: absolute; top: 0; left: 0; right: 0; padding: 34px 60px 70px; text-align: center; background: linear-gradient(#1d0f05d9 0, #1d0f05a6 62%, transparent); }
+#teks { min-height: 120px; transition: color .3s; white-space: nowrap; font: 800 96px/120px Baca, sans-serif; color: #fffaf0; text-shadow: 0 4px 0 #2a1406, 0 0 18px #2a140699; }
+#teks.muncul { animation: muncul .6s ease-out; }
+#teks i { font-style: normal; color: #f2c98f; }
+#teks span { border-radius: 16px; padding: 0 2px; }
+#teks.utuh { color: #ffe37a; }
+#teks .aktif { color: #2e1d04; background: #ffd84a; text-shadow: none; box-shadow: 0 5px #c9700c; }
+#titik { display: flex; gap: 12px; justify-content: center; margin-top: 12px; }
+#titik i { width: 16px; height: 16px; border-radius: 16px; background: #ffffff55; }
+#titik i.dulu { background: #a7e3c3; }
+#titik i.kini { width: 48px; background: #ffd84a; }
+
+/* Hanya dua tombol tampil saat cerita: Menu (kiri bawah) dan Ulangi suara (kanan bawah).
+   Warnanya kayu gelap tembus pandang agar tidak menyaingi gambar; tetap 144 px untuk diketuk.
+   Tombol layar penuh di pojok kanan bawah hanya tampil di layar pembuka. */
+#menu, #ulang, #layar { position: absolute; bottom: 36px; padding: 0; border-radius: 50%; width: 144px; color: #fff3d6; background: #3b2410b8; border-color: #2a170a; box-shadow: 0 7px #1d0f0599, inset 0 -7px #2a170acc, inset 0 5px #7a5230; }
+#menu { left: 36px; }
+#ulang, #layar { right: 36px; }
+/* Papan menu: satu baris tombol bergambar dengan nama di bawahnya, muncul di atas tanah. */
+#papan-menu { position: absolute; left: 204px; bottom: 30px; display: flex; gap: 16px; padding: 14px; border-radius: 40px; background: #3b2410e6; border: 6px solid #2a170a; animation: naik .25s ease-out; }
+#papan-menu button { flex-direction: column; gap: 6px; width: 190px; height: 156px; padding: 10px 0 14px; border-radius: 32px; font-size: 34px; }
+#papan-menu svg { width: 64px; height: 64px; }
+#baru { color: #7a1f0f; }
+#ulangi.berbunyi { color: #075d50; background: #cbf4dd; box-shadow: 0 9px #49290e, inset 0 -9px #89cbaf, inset 0 6px #fff; }
+#pilih { position: absolute; inset: 0; display: none; pointer-events: none; }
+#panggung.memilih #pilih { display: block; }
+#panggung.memilih #lanjut { visibility: hidden; }
+/* Papan kayu bertiang: tiang menancap ke tanah, papan berdenyut pelan mengajak diketuk. */
+#pilih .papan { position: absolute; translate: -50% 0; pointer-events: auto; height: auto; min-width: 0; padding: 0; border: 0; background: none; box-shadow: none; flex-direction: column; gap: 0; animation: tancap .6s cubic-bezier(.3,1.6,.5,1) both; }
+#pilih .papan:nth-child(2) { animation-delay: .25s; }
+#pilih .papan span { display: flex; align-items: center; gap: 18px; white-space: nowrap; padding: 30px 48px 36px; border: 7px solid #4a2a10; border-radius: 34px; font-size: 60px; box-shadow: 0 10px #4a2a10, inset 0 -12px #0002; animation: denyut 1.8s ease-in-out .7s infinite; }
+#pilih .papan.kuning span { background: repeating-linear-gradient(0deg, #ffcf45 0 26px, #f3bb33 26px 30px); color: #4a2a10; }
+#pilih .papan.hijau span { background: repeating-linear-gradient(0deg, #158270 0 26px, #11705f 26px 30px); color: #fff; }
+/* Papan kayu desa (MAIN LAGI): papan berserat dengan paku di sudut, tulisan krem berukir, daun di tiang. */
+#pilih .papan.kayu span { position: relative; color: #fff3d2; text-shadow: 0 4px #4a2a10; -webkit-text-stroke: 3px #4a2a10; paint-order: stroke fill; border-radius: 18px; rotate: -2deg;
+  background: radial-gradient(circle at 26px 26px, #4a2a10 0 7px, #0000 8px), radial-gradient(circle at calc(100% - 26px) 26px, #4a2a10 0 7px, #0000 8px),
+    radial-gradient(circle at 26px calc(100% - 26px), #4a2a10 0 7px, #0000 8px), radial-gradient(circle at calc(100% - 26px) calc(100% - 26px), #4a2a10 0 7px, #0000 8px),
+    repeating-linear-gradient(0deg, #0000 0 44px, #5a3314 44px 49px), repeating-linear-gradient(90deg, #a8692f 0 60px, #b47637 60px 130px, #9c5f29 130px 170px); }
+#pilih .papan.kayu svg { stroke: #fff3d2; filter: drop-shadow(0 4px #4a2a10); }
+#pilih .papan.kayu:before { content: ""; position: absolute; z-index: 1; bottom: 70px; left: calc(50% + 8px); width: 58px; height: 42px; background: #5d9b3a; border: 4px solid #2f5a1c; border-radius: 0 60px 0 60px; rotate: -20deg; }
+#pilih .papan:after { content: ""; width: 26px; height: 150px; background: #7a4a1f; border: 6px solid #4a2a10; border-top: 0; border-radius: 0 0 10px 10px; }
+#pilih .papan:active { translate: -50% 6px; box-shadow: none; }
+#pesan { bottom: 220px; left: 50%; transform: translateX(-50%); font-size: 34px; border-radius: 40px; background: #fff9e7; padding: 16px 34px; text-align: center; }
+
+/* Tirai perpindahan adegan */
+#tirai { position: absolute; inset: 0; background: #120a04; opacity: 0; pointer-events: none; clip-path: circle(150% at 50% 55%); transition: opacity .2s ease, clip-path .7s ease-in; }
+#panggung.sekilas #tirai { opacity: .85; }
+#panggung.gelap #tirai { opacity: 1; animation: tutup .7s ease-in both; }
+
+/* Gerakan idle tokoh: tidak pernah diam */
+.idle { transform-origin: 50% 100%; animation: napas 2.6s ease-in-out infinite; }
+
+/* Benda dan suasana */
+.bayang { background: radial-gradient(ellipse, #43220caf, transparent 70%); height: 65px; transform: translate(-50%, -50%); }
+.sprite { background-repeat: no-repeat; filter: drop-shadow(0 5px 1px #4c30131f); animation: nampak .18s ease-out; }
+.sprite.keluar, .actor.keluar { animation: hilang .18s ease-in forwards; }
+/* Bayangan Ibu dalam ingatan Kiko (adegan 1) */
+#pentas img.kenangan { opacity: 0; filter: grayscale(.3) brightness(1.15); animation: kenangan 4.5s ease-in-out forwards; }
+.actor.tenang { background-image: url('../assets/images/langkah-tenang.webp'); }
+.actor { transform-origin: 356px 497px; width: 660px; height: 520px; background: url('../assets/images/langkah.webp') no-repeat; left: 0; top: 0; }
+.poster { background: url(../assets/images/poster-kiko.png) center/contain no-repeat; width: 230px; height: 305px; left: 1025px; top: 155px; animation: kibar 3s ease-in-out infinite; transform-origin: 50% 0; font: 400 46px/.95 Judul; padding-top: 14px; text-align: center; color: #43281c; }
+.batu { width: 328px; height: 131px; border-radius: 55% 55% 36% 36%/90% 90% 22% 22%; background: #849db3; border: 7px solid #43302a; box-shadow: inset -18px -20px #637c97, 0 9px 0 #bcffed; animation: napas 5s ease-in-out infinite; transform-origin: 50% 100%; }
+.buih { border: 5px solid #d3ffff; border-radius: 50%; background: radial-gradient(circle at 30% 30%, white 6%, #90e9ff66 10%, #dafbff44 58%, #9affffaf); animation: buih 3.6s ease-in infinite; }
+.jejak { color: #4a2a0fd9; rotate: 75deg; opacity: 0; }
+.jejak svg { display: block; width: 100%; height: auto; }
+.jejak.tampak { opacity: 1; animation: jejak .5s ease-out both, kedip 1.6s ease-in-out 1s infinite; }
+.semak { height: 263px; transform-origin: 50% 100%; background: url(../assets/images/semak.webp) center bottom / contain no-repeat; filter: drop-shadow(0 6px 2px #4c30132e); }
+.semak.goyang { animation: goyang .3s ease-in-out 4; }
+.gema { position: absolute; border: 8px solid #fff7d6; border-left-color: transparent; border-bottom-color: transparent; border-radius: 50%; rotate: 45deg; translate: -50% -50%; opacity: 0; animation: gema 1.2s ease-out 2 both; }
+.daun { width: 34px; height: 20px; border-radius: 0 100% 0 100%; background: #e0a23a; border: 3px solid #7a4a12; animation: daun 10s linear infinite; }
+.kilau { height: 10px; border-radius: 10px; background: linear-gradient(90deg, transparent, #ffffffb0, transparent); animation: kilau 4s ease-in-out infinite; }
+/* Masker batang dan punggung akar pohon pembuka, berakhir di jalur rumput (y 800) agar kaki Kiko tertutup rumput saat lewat di belakang. */
+.batang { position: absolute; inset: 0; background: url(../assets/images/hutan.png) center/100% 100%; clip-path: polygon(42.7% 27.8%, 55.2% 27.8%, 55.5% 39.8%, 56.3% 51.9%, 58.9% 55.6%, 62.5% 61.1%, 67.7% 66.7%, 69.8% 70.4%, 70.5% 74%, 24% 74%, 24.5% 70.4%, 29.2% 66.7%, 36.5% 61.1%, 38.5% 55.6%, 41.1% 51.9%, 42.2% 39.8%); visibility: hidden; }
+
+@keyframes kamera { from { transform: scale(1); } to { transform: scale(1.045) translateX(-14px); } }
+@keyframes muncul { from { opacity: 0; translate: 0 -16px; } }
+@keyframes tancap { from { opacity: 0; translate: -50% 120px; } }
+@keyframes tutup { from { clip-path: circle(0% at 50% 55%); opacity: 1; } to { clip-path: circle(150% at 50% 55%); opacity: 1; } }
+@keyframes denyut { 50% { scale: 1.05; } }
+@keyframes napas { 50% { scale: 1.012 1.03; } }
+@keyframes nampak { from { opacity: 0; } }
+@keyframes hilang { to { opacity: 0; } }
+@keyframes kenangan { 25%, 60% { opacity: .55; } to { opacity: 0; } }
+@keyframes kibar { 50% { rotate: 2deg; } }
+@keyframes buih { from { translate: 0 0; opacity: 0; scale: .4; } 15% { opacity: 1; scale: 1; } to { translate: 30px -420px; opacity: 0; } }
+@keyframes jejak { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
+@keyframes goyang { 25% { rotate: -4deg; } 75% { rotate: 4deg; } }
+@keyframes gema { 20% { opacity: 1; } to { opacity: 0; scale: 1.4; } }
+@keyframes naik { from { opacity: 0; translate: 0 40px; } }
+@keyframes kedip { 50% { opacity: .35; scale: .92; } }
+@keyframes daun { from { translate: 0 0; rotate: 0deg; } to { translate: -260px 1300px; rotate: 720deg; } }
+@keyframes kilau { 0%, 100% { opacity: 0; translate: -60px 0; } 50% { opacity: 1; translate: 60px 0; } }
+
+/* Panel suara: penggeser tegak Cerita, Efek, Latar (ketuk di batang atau geser). */
+#ulang.terbuka { color: #3b2410; background: #ffd84a; }
+#papan-suara { position: absolute; right: 204px; bottom: 30px; display: flex; align-items: flex-end; gap: 22px; padding: 18px 26px; border-radius: 40px; background: #3b2410e6; border: 6px solid #2a170a; animation: naik .25s ease-out; }
+/* Ulangi kalimat: tombol tersendiri di pojok kanan atas, di samping teks cerita. */
+#ulangi { position: absolute; top: 34px; right: 36px; width: 140px; padding: 0; border-radius: 50%; color: #fff3d6; background: #3b2410b8; border-color: #2a170a; box-shadow: 0 7px #1d0f0599, inset 0 -7px #2a170acc, inset 0 5px #7a5230; }
+#ulangi svg { width: 72px; height: 72px; }
+#atas { padding-left: 200px; padding-right: 200px; }
+.geser { display: flex; flex-direction: column; align-items: center; gap: 10px; color: #fff3d6; font-size: 32px; font-weight: 800; }
+.geser input { writing-mode: vertical-lr; direction: rtl; appearance: none; width: 120px; height: 300px; margin: 0; border-radius: 60px; cursor: pointer;
+  background: linear-gradient(to top, #ffd84a var(--isi), #6b4a2a var(--isi)) center / 44px 100% no-repeat; }
+.geser input::-webkit-slider-thumb { appearance: none; width: 96px; height: 96px; border-radius: 50%; background: #fff3d6; border: 8px solid #2a170a; box-shadow: 0 5px #1d0f0599; }
+.geser input::-moz-range-thumb { width: 80px; height: 80px; border-radius: 50%; background: #fff3d6; border: 8px solid #2a170a; }
+.geser input:focus-visible { outline: 6px solid #ffd84a; outline-offset: 4px; }
+
+/* Adegan 3: semak di depan tokoh (Kiko mengintip, Bubu bersembunyi), Bebek goyah, Bubu melompat, panah menunjuk sungai. */
+.semak.depan { z-index: 3; }
+.sprite.goyah, .sprite.goyah-kuat { transform-origin: 50% 100%; }
+.sprite.goyah { animation: goyah .5s ease-in-out 3; }
+.sprite.goyah-kuat { animation: goyah-kuat .35s ease-in-out 5; }
+.sprite.loncat { animation: loncat .8s ease-out; }
+.panah { position: absolute; z-index: 4; color: #fff3d6; filter: drop-shadow(0 5px 0 #2a170a) drop-shadow(0 0 10px #2a170a99); animation: tunjuk 1s ease-in-out infinite; }
+.panah svg { display: block; width: 100%; height: auto; }
+@keyframes goyah { 25% { rotate: -5deg; } 75% { rotate: 5deg; } }
+@keyframes goyah-kuat { 25% { rotate: -11deg; translate: -8px 0; } 75% { rotate: 9deg; translate: 8px -10px; } }
+@keyframes loncat { 45% { translate: 0 -170px; } 100% { translate: 0 0; } }
+@keyframes tunjuk { 50% { translate: 34px 0; } }
+
+/* Bot Bebek hampir lepas dan Kiko mengintip (adegan 3). */
+.bebek-diam { position: absolute; transform-origin: 50% 100%; animation: goyah-kuat .4s ease-in-out 6; }
+.bebek-diam img, .bebek-diam svg { position: absolute; display: block; }
+.bebek-diam > img:first-child { inset: 0; width: 100%; height: 100%; }
+.bebek-diam .kaki { left: calc(215px * var(--z)); top: calc(452px * var(--z)); width: calc(78px * var(--z)); }
+.bebek-diam .bot { left: calc(208px * var(--z)); top: calc(432px * var(--z)); width: calc(182px * var(--z)); transform-origin: 20% 8%; animation: lepas 2s ease-in-out forwards; }
+.bebek-diam.pasang .bot { animation: pasang .5s ease-in forwards; }
+.semak.besar { height: 410px; }
+.sprite.intip { transform-origin: 50% 100%; animation: intip 3.4s ease-in-out infinite; }
+@keyframes lepas { 24% { translate: 10px 16px; rotate: 14deg; } 42% { translate: 4px 6px; rotate: 5deg; } 68% { translate: 26px 40px; rotate: 28deg; } 84% { translate: 20px 32px; rotate: 20deg; } 100% { translate: 28px 42px; rotate: 30deg; } }
+@keyframes pasang { from { translate: 28px 42px; rotate: 30deg; } }
+@keyframes intip { 0%, 100% { translate: 0 45px; rotate: 0deg; } 25% { translate: 0 0; rotate: 0deg; } 40% { translate: -14px 0; rotate: -7deg; } 60% { translate: 14px 0; rotate: 7deg; } 75% { translate: 0 0; rotate: 0deg; } }
+#panggung.memilih .panah { display: none; }
+
+/* Adegan 4: kura-kura berenang (bagian bawah tenggelam), batu bundar timbul dari air. */
+.sprite.renang { -webkit-mask-image: linear-gradient(#000 72%, transparent 86%); mask-image: linear-gradient(#000 72%, transparent 86%); }
+.batu.sembunyi { visibility: hidden; }
+.batu.timbul { animation: timbul 1s cubic-bezier(.3,1.4,.5,1) both, napas 5s ease-in-out 1s infinite; }
+@keyframes timbul { from { translate: 0 80px; scale: .7 .3; opacity: 0; } }
+.sprite.mendarat { transform-origin: 50% 100%; animation: mendarat .35s ease-out; }
+@keyframes mendarat { 40% { scale: 1.12 .86; } }
+
+/* Adegan 5b: mata batu berkedip, kuda nil timbul dari air. */
+.batu.melek i { position: absolute; top: 18px; width: 46px; height: 46px; border: 6px solid #43302a; border-radius: 50%; background: radial-gradient(circle at 55% 55%, #2a1a12 34%, #fff 36%); animation: kedip 1.6s ease-in-out infinite; }
+.batu.melek i:first-child { left: 92px; }
+.batu.melek i:last-child { left: 168px; }
+.timbul-nil { animation: timbul-nil 1.4s cubic-bezier(.3,1.3,.5,1) both; }
+@keyframes kedip { 0%, 40%, 60%, 100% { scale: 1 1; } 50% { scale: 1 .1; } }
+@keyframes timbul-nil { from { translate: 0 150px; } }
+/* Adegan 6: video Ibu tembus pandang (poster sudah ada di dalam video). */
+#pentas video.ibu-video { inset: auto; width: 1088px; height: 612px; overflow: visible; }
+/* Adegan 4–5: papan arah kayu di pinggir sungai */
+.papan-arah { position: absolute; translate: -50% 0; width: 320px; height: 225px; transform-origin: 50% 100%; }
+.papan-arah:before { content: ""; position: absolute; left: 130px; top: 20px; width: 26px; height: 205px; background: #7a4a1f; border: 6px solid #4a2a10; border-radius: 8px; }
+.papan-arah span { position: absolute; inset: 0 0 auto; padding: 26px 62px 32px 22px; background: linear-gradient(#ffe2a3, #eebb68); clip-path: polygon(0 0, 82% 0, 100% 50%, 82% 100%, 0 100%); font: 800 72px/1.05 Baca, sans-serif; text-align: center; color: #3a2108; }
+.papan-arah.baru { animation: tancap .6s cubic-bezier(.3,1.6,.5,1) both; }
+
+/* Adegan 5a: gelembung dengkur ke kiri dari mulut kura-kura, dan huruf z kantuk. */
+.buih.kiri { animation-name: buih-kiri; }
+@keyframes buih-kiri { from { translate: 0 0; opacity: 0; scale: .4; } 15% { opacity: 1; scale: 1; } to { translate: -260px -300px; opacity: 0; } }
+.zzz { position: absolute; font: 400 54px/1 Judul; color: #fff; -webkit-text-stroke: 3px #43281c; paint-order: stroke; pointer-events: none; }
+.zzz b { position: absolute; left: 0; top: 0; opacity: 0; animation: zzz 3s ease-out infinite; }
+.zzz b:nth-child(2) { animation-delay: 1s; font-size: 70px; }
+.zzz b:nth-child(3) { animation-delay: 2s; font-size: 90px; }
+.zzz.pulas b { animation-duration: 2.2s; }
+.zzz.pulas b:nth-child(2) { animation-delay: .73s; }
+.zzz.pulas b:nth-child(3) { animation-delay: 1.46s; }
+@keyframes zzz { 0% { opacity: 0; translate: 0 0; } 20% { opacity: 1; } 100% { opacity: 0; translate: -90px -170px; } }
+.batu.goyah { transform-origin: 50% 100%; animation: goyah .5s ease-in-out 3; }
+/* Adegan 5b: hidung kuda nil berkedut dan kuda nil menarik napas sebelum bersin. */
+.kedut { position: absolute; width: 0; height: 0; pointer-events: none; }
+.kedut i { position: absolute; left: 0; top: -6px; width: 46px; height: 12px; border-radius: 6px; border: 2px solid #fff; background: #43281c; transform-origin: 0 50%; animation: kedut .5s ease-in-out infinite; }
+.kedut i:nth-child(1) { --r: -35deg; }
+.kedut i:nth-child(2) { --r: 0deg; animation-delay: .1s; }
+.kedut i:nth-child(3) { --r: 35deg; animation-delay: .2s; }
+.kedut.kuat i { width: 62px; animation-duration: .3s; }
+@keyframes kedut { 0%, 100% { opacity: 0; transform: rotate(var(--r)) translateX(8px); } 50% { opacity: 1; transform: rotate(var(--r)) translateX(26px); } }
+.sprite.tarik { transform-origin: 50% 100%; animation: tarik 1.4s ease-in forwards; }
+@keyframes tarik { to { scale: 1.05 1.08; } }
+/* Adegan 5a: kura-kura berbalik arah (memipih lalu melebar lagi). */
+.sprite.putar { animation: putar .4s ease-in-out; }
+@keyframes putar { 50% { scale: .08 1; } }

@@ -1,0 +1,6 @@
+/* Loading setelah PLAY: menu awal menepi, Kiko berjalan mengitari pohon, bar di bawah (js/muat.js). */
+#muat { position: absolute; inset: 0; display: none; pointer-events: none; }
+#panggung.memuat #muat { display: block; animation: muncul .3s ease-out; }
+#muat-bar { position: absolute; left: 410px; top: 960px; width: 1100px; height: 70px; border: 7px solid #502612; border-radius: 40px; background: #fff8df; box-shadow: 0 8px #45220e; }
+#muat-isi { position: absolute; inset: 6px; border-radius: 30px; background: linear-gradient(#ffd75a, #f48318); transform-origin: 0 50%; scale: var(--isi, 0) 1; }
+#muat-bar img { position: absolute; top: -35px; left: calc(var(--isi, 0) * 100%); width: 126px; height: 126px; object-fit: cover; object-position: 50% 20%; border: 7px solid #502612; border-radius: 50%; background: #fff8df; translate: -50% 0; }
