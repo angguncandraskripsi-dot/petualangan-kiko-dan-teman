@@ -18,6 +18,7 @@ Status: purwarupa dalam pengembangan untuk penelitian skripsi (model ADDIE). Kal
 ## Kredit aset
 
 - Font: Fredoka, Lilita One, Nunito (SIL Open Font License, berkas lisensi di `assets/fonts/`)
+- Suara pembukaan: pembuat aplikasi
 - Suara kalimat: dibuat dengan AI (ElevenLabs)
 - Efek suara: Kenney (kenney.nl, CC0) dan FilmCow (filmcow.itch.io, bebas royalti)
 - Gambar karakter dan latar dibuat dengan bantuan AI (Gemini dan ChatGPT), lalu diolah peneliti

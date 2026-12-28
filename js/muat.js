@@ -8,7 +8,7 @@ function mediaReady(m){return new Promise(ok=>{
 })}
 const loadWaits=[...images.map(img=>img.decode().catch(()=>{})),mediaReady(ibuClip),...Object.values(sfxBank).map(mediaReady),document.fonts.ready]
 let loaded=0
-for(const w of loadWaits)w.then(()=>{if(++loaded===loadWaits.length)stage.dataset.siap='true'})
+for(const w of loadWaits)w.then(()=>{if(++loaded===loadWaits.length){stage.dataset.siap='true';if(!heard&&!stage.classList.contains('pilih-cerita'))greet()}})
 // Menutup menu awal, menampilkan bar, lalu menjalankan start (adegan 1, lanjutan, atau tempat di peta).
 function enterStory(start){
  if(stage.classList.contains('memuat'))return
