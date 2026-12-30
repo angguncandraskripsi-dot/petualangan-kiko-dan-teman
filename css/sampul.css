@@ -1,0 +1,9 @@
+/* Halaman pembuka sebelum menu utama (js/sampul.js). */
+#sampul { position: absolute; inset: 0; z-index: 5; background: #cfe3b0 url('../assets/images/sampul.webp') center / 100% 100%; }
+/* Judul dua baris saja, supaya muat di langit di atas kepala tokoh. */
+#sampul h1 { top: 12px; left: 50%; width: 1600px; text-align: center; transform: translateX(-50%) scale(.58); transform-origin: 50% 0; }
+#sampul h1 strong, #sampul h1 span:last-child { display: inline-block; vertical-align: baseline; }
+#sampul h1 span:last-child { margin-left: 40px; }
+#sampul-bar { position: absolute; left: 510px; bottom: 62px; width: 900px; height: 70px; border: 7px solid #502612; border-radius: 40px; background: #fff8df; box-shadow: 0 8px #45220e; }
+#sampul-bar div { position: absolute; inset: 6px; border-radius: 30px; background: linear-gradient(#ffd75a, #f48318); transform-origin: 0 50%; scale: var(--isi, 0) 1; }
+#masuk { position: absolute; left: 710px; bottom: 28px; width: 500px; height: 164px; border-radius: 100px; font: 400 88px Judul; letter-spacing: 3px; animation: denyut 1.8s ease-in-out infinite; }

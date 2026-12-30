@@ -3,7 +3,7 @@
 // Suara dimuat lebih dulu dan diputar dari salinan, sehingga suara yang sama bisa tumpang tindih.
 const SFX_FILE=['semak','langkah','gelembung','air','swoosh','peluit','mendarat','kertas','ding','klik','konfirmasi','meong-1','meong-2','meong-3','bersin','endus','langkah-bot','tawa','tangis','letupan']
 // Tingkat suara (0–1) per jenis, diatur dari panel suara dan disimpan di peramban.
-const volume=Object.assign({menu:1,efek:.8,latar:.6},JSON.parse(localStorage.getItem('kiko-volume')||'{}'))
+const volume=Object.assign({menu:1,musik:.5,efek:.8,latar:.6},JSON.parse(localStorage.getItem('kiko-volume')||'{}'))
 const sfxBank={}
 for(const name of SFX_FILE){const a=new Audio('assets/audio/sfx/'+name+'.mp3');a.preload='auto';sfxBank[name]=a}
 // Salinan yang sedang berbunyi dicatat agar bisa dihentikan saat pindah adegan.

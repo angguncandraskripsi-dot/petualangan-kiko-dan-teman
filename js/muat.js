@@ -1,5 +1,5 @@
 'use strict'
-// Aset dimuat selagi menu awal terbuka. Setelah PLAY, bar berjalan paling sedikit LAMA_MUAT sambil Kiko
+// Aset dimuat selagi halaman pembuka (sampul.js) dan menu awal terbuka. Setelah PLAY, bar berjalan paling sedikit LAMA_MUAT sambil Kiko
 // mengitari pohon; bila aset belum siap, bar menunggu sungguhan (paling lama BATAS_MUAT agar tidak macet).
 const LAMA_MUAT=2600,BATAS_MUAT=15000,loadBar=$('muat-bar')
 function mediaReady(m){return new Promise(ok=>{
@@ -8,7 +8,7 @@ function mediaReady(m){return new Promise(ok=>{
 })}
 const loadWaits=[...images.map(img=>img.decode().catch(()=>{})),mediaReady(ibuClip),...Object.values(sfxBank).map(mediaReady),document.fonts.ready]
 let loaded=0
-for(const w of loadWaits)w.then(()=>{if(++loaded===loadWaits.length){stage.dataset.siap='true';if(!heard&&!stage.classList.contains('pilih-cerita'))greet()}})
+for(const w of loadWaits)w.then(()=>{if(++loaded===loadWaits.length)stage.dataset.siap='true'})
 // Menutup menu awal, menampilkan bar, lalu menjalankan start (adegan 1, lanjutan, atau tempat di peta).
 function enterStory(start){
  if(stage.classList.contains('memuat'))return

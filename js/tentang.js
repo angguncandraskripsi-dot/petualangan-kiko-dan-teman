@@ -11,7 +11,7 @@ const TENTANG={
  suara:'',
  kredit:[
   'Gambar dan video: dibantu AI (Gemini, ChatGPT)',
-  'Kode: dibantu AI (Claude, Codex)',
+  'Kode dan musik: dibantu AI (Claude, Codex)',
   'Suara pembukaan: pembuat aplikasi',
   'Suara kalimat: dibuat dengan AI (ElevenLabs)',
   'Efek suara: Kenney, FilmCow',

@@ -1,6 +1,6 @@
 'use strict'
 // Panel Pengaturan: tombol roda gigi di kanan bawah membuka pilihan Manual/Otomatis (maju.js) dan penggeser suara
-// (Suara = suara pembuat di menu dan suara kalimat, Efek = SFX, Latar = suara sungai). Ketuk di batang atau geser naik-turun.
+// (Suara = suara pembuat di menu dan suara kalimat, Musik = musik latar, Efek = SFX, Latar = suara sungai). Ketuk di batang atau geser naik-turun.
 const soundBoard=$('papan-suara'),sample=new Audio()
 $('ulangi').innerHTML=svg('putar')
 function openSound(){
@@ -20,10 +20,10 @@ voice.addEventListener('playing',setBackground);voice.addEventListener('pause',s
 function applyVolume(){
  if(menuVoice)menuVoice.volume=volume.menu
  voice.volume=volume.menu
- setBackground()
+ setBackground();setMusic()
  localStorage.setItem('kiko-volume',JSON.stringify(volume))
 }
-for(const kind of ['menu','efek','latar']){
+for(const kind of ['menu','musik','efek','latar']){
  const input=$('vol-'+kind)
  input.value=Math.round(volume[kind]*100)
  const show=()=>input.parentElement.style.setProperty('--isi',input.value+'%')
