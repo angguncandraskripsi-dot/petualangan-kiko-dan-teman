@@ -22,3 +22,20 @@
 #jalur .tanya { position: absolute; top: 34px; font: 400 100px/1 Judul; font-style: normal; color: #fff8df; -webkit-text-stroke: 10px #9c8463; paint-order: stroke fill; }
 #jalur .bintang { position: absolute; right: -14px; bottom: 6px; width: 70px; height: 70px; background: #ffb81c; filter: drop-shadow(0 4px #8a4b0c); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
 #jalur .kiko-peta { position: absolute; width: 110px; height: 110px; border-radius: 50%; border: 6px solid #f0a500; background: #fff; pointer-events: none; animation: kibar 1.2s ease-in-out infinite alternate; }
+/* Gembok kecil di pojok, supaya wajah hewan tetap terlihat. */
+#jalur .tanya:has(svg) { top: auto; bottom: -4px; right: -14px; -webkit-text-stroke: 0; }
+#jalur .tanya svg, .terkunci .lencana svg { box-sizing: border-box; width: 72px !important; height: 72px !important; padding: 12px; border: 5px solid #7d6647; border-radius: 50%; background: #fff8df; color: #7d6647; }
+#jalur .tanya svg { position: static; display: block; }
+/* Pemilih cerita di bawah peta dan lencana (storyTabs di js/daftar-cerita.js). */
+.baris-cerita { justify-content: center; align-items: center; }
+.tab-deret:not([hidden]) { display: flex; gap: 22px; }
+.tab-deret[hidden] { display: none; }
+.tab-cerita { padding: 0 30px 0 20px; }
+.tab-cerita i { width: 96px; height: 96px; border: 5px solid #532e16; border-radius: 50%; background: #fff center / cover; }
+.tab-cerita svg { width: 50px; height: 50px; }
+.segera-hadir { display: inline-flex; align-items: center; gap: 14px; padding: 8px 28px 10px 20px; border-radius: 40px; background: #e2d2b2; color: #6a4526; font-size: 42px; vertical-align: middle; }
+.segera-hadir svg { width: 44px; height: 44px; }
+#info h2 .segera-hadir { margin-left: 30px; }
+.terkunci .lencana svg { position: absolute; right: -20px; bottom: -14px; }
+#info:has(#tab-lencana:not([hidden])) #tutup-info { background: #fff8df; box-shadow: 0 9px #49290e, inset 0 -9px #e8ceb0; }
+#info .terkunci .kartu { color: #8a7352; }

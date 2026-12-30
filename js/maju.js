@@ -1,25 +1,26 @@
 'use strict'
 // Pergantian kalimat. Manual (awal): anak membaca keras-keras, lalu guru mengetuk panah atau menekan tombol keyboard.
-// Otomatis: kalimat berganti sendiri setelah semua suku kata menyala dan jeda. Pilihannya ada di panel Pengaturan.
+// Otomatis: kalimat berganti sendiri setelah semua suku kata menyala dan jeda.
+// Panahnya tampil di kedua mode; pada mode Otomatis ketukannya mempercepat. Pilihannya ada di panel Pengaturan.
 const MODE='kiko-mode'
 // Panah muncul sedikit setelah kalimatnya, supaya ketukan ganda tidak melompati kalimat dan gerak tokoh sempat terlihat.
 const JEDA_PANAH=1200
-let automatic=localStorage.getItem(MODE)==='otomatis',waiting=null,turnTimer
+let automatic=localStorage.getItem(MODE)==='otomatis',waiting=null,turnTimer,arrowTimer
 // Dipanggil saat kalimat tampil. ms: jeda sebelum fn pada mode otomatis.
 function offer(fn,ms=0){
  waiting={fn,ms,read:false}
- if(!automatic)turnTimer=setTimeout(showArrow,JEDA_PANAH)
+ arrowTimer=setTimeout(showArrow,JEDA_PANAH)
 }
-function showArrow(){$('maju').hidden=automatic||!waiting}
+function showArrow(){$('maju').hidden=!waiting}
 // Dipanggil saat semua suku kata sudah menyala.
 function readDone(){
  if(!waiting)return
  waiting.read=true
  if(automatic)turnTimer=setTimeout(proceed,waiting.ms)
 }
-// Suara kalimat sedang diputar: mode otomatis menunggu sampai readDone dipanggil lagi. Panah mode manual tetap ada.
+// Suara kalimat sedang diputar: mode otomatis menunggu sampai readDone dipanggil lagi. Panahnya tetap ada.
 function holdTurn(){if(waiting)waiting.read=false;if(automatic)clearTimeout(turnTimer)}
-function dropTurn(){clearTimeout(turnTimer);waiting=null;$('maju').hidden=true}
+function dropTurn(){clearTimeout(turnTimer);clearTimeout(arrowTimer);waiting=null;$('maju').hidden=true}
 function proceed(){const w=waiting;if(!w)return;stop();w.fn()}
 function setMode(on){
  automatic=on;localStorage.setItem(MODE,on?'otomatis':'manual');markMode()

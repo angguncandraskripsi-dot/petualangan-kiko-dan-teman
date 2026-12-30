@@ -11,5 +11,6 @@ function setMusic(){
 }
 for(const s of speakers)for(const e of ['playing','pause','ended'])s.addEventListener(e,setMusic)
 function startMusic(){musicOn=true;setMusic();music.play().catch(()=>{})}
+function stopMusic(){musicOn=false;music.pause()}
 // Tab disembunyikan atau layar dikunci: musik ikut berhenti.
 document.addEventListener('visibilitychange',()=>{if(document.hidden)music.pause();else if(musicOn)startMusic()})

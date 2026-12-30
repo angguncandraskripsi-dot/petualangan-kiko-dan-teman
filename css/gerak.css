@@ -23,7 +23,7 @@
 /* Hanya dua tombol tampil saat cerita: Menu (kiri bawah) dan Ulangi suara (kanan bawah).
    Warnanya kayu gelap tembus pandang agar tidak menyaingi gambar; tetap 144 px untuk diketuk.
    Tombol layar penuh di pojok kanan bawah hanya tampil di layar pembuka. */
-#menu, #ulang, #layar, #dengar { position: absolute; bottom: 36px; padding: 0; border-radius: 50%; width: 144px; color: #fff3d6; background: #3b2410b8; border-color: #2a170a; box-shadow: 0 7px #1d0f0599, inset 0 -7px #2a170acc, inset 0 5px #7a5230; }
+#menu, #ulang, #layar, #dengar, #ke-sampul { position: absolute; bottom: 36px; padding: 0; border-radius: 50%; width: 144px; color: #fff3d6; background: #3b2410b8; border-color: #2a170a; box-shadow: 0 7px #1d0f0599, inset 0 -7px #2a170acc, inset 0 5px #7a5230; }
 #menu { left: 36px; }
 /* Pengeras suara di sebelah Menu: krem saat mati, kuning saat menyala, dan berdenyut selama kalimatnya dibacakan. */
 #dengar { left: 204px; color: #4a2a10; background: #fff8df; border-color: #4a2a10; box-shadow: 0 9px #49290e, inset 0 -7px #e6cf9c; }

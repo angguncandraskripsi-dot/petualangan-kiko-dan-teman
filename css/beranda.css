@@ -17,6 +17,7 @@
 #awal .guru:nth-of-type(7) { left: 684px; }
 .beranda #layar, .beranda #ulang { top: 36px; bottom: auto; }
 .beranda #ulang { right: 200px; }
+#awal #ke-sampul { top: 36px; bottom: auto; right: 364px; }
 .beranda #papan-suara { top: 204px; right: 36px; bottom: auto; z-index: 3; }
 
 /* Muka Kiko menangis: lembar 7 kolom, sel 621 x 516 px, diperbesar 1,5 kali. */

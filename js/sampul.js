@@ -17,3 +17,6 @@ function enterMenu(){
  showMain();$('sampul').hidden=true;startMusic();greet()
 }
 $('masuk').onclick=enterMenu
+// Tombol kembali di menu awal: ke halaman pembuka, tanpa memuat ulang. MAIN membuka menu lagi.
+$('ke-sampul').insertAdjacentHTML('afterbegin',svg('mundur'))
+$('ke-sampul').onclick=()=>{closeSound();stopMenuVoice();stopMusic();$('sampul').hidden=false}

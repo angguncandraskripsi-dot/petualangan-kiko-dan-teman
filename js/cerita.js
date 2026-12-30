@@ -1,11 +1,6 @@
 'use strict'
 // Halaman pilih cerita setelah PLAY: Mudah, Sedang, Susah. Semua bebas dipilih.
-// Cerita baru: isi "mulai" dengan fungsi yang membuka ceritanya. Tanpa "mulai", kartunya tampil sebagai "Segera hadir".
-const CERITA=[
- {tingkat:'Mudah',judul:'Bantu Kiko Pulang',isi:'Kata pendek',gambar:'kiko',mulai:()=>enterStory(()=>{trail=[];resetSolved();go(scenes[STORY.awal].pilihan.PLAY)})},
- {tingkat:'Sedang',judul:'Cerita Bebek',isi:'Kata lebih panjang',gambar:'bebek'},
- {tingkat:'Susah',judul:'Cerita Bubu',isi:'Kalimat panjang',gambar:'bubu'}
-]
+// Isi dan status tiap cerita ada di daftar-cerita.js.
 // Ketukan ganda pada PLAY tidak boleh langsung memilih kartu yang muncul di bawah jari.
 const JEDA_PILIH=450
 let storiesAt=0

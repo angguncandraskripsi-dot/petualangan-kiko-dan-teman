@@ -12,13 +12,14 @@ setInterval(()=>{
 function openHome(){
  closeStories()
  $('lanjutkan').hidden=!savedProgress()
- $('buka-lencana').querySelector('b').textContent=badges.size+'/4'
+ const open=CERITA.filter(c=>c.mulai)
+ $('buka-lencana').querySelector('b').textContent=open.reduce((n,c)=>n+badgesOf(c),0)+'/'+open.reduce((n,c)=>n+badgeList(c).length,0)
 }
 const card=(picture,title,text='')=>'<div class="kartu"><div class="gambar">'+picture+'</div><b>'+title+'</b>'+(text?'<span>'+text+'</span>':'')+'</div>'
 const INFO={
- lencana:()=>['Lencana','<div class="kartu-deret">'+Object.entries(LENCANA).map(([code,[name]])=>{
+ lencana:c=>['Lencana '+c.nama+(c.mulai?'':chipSoon()),'<div class="kartu-deret'+(c.mulai?'':' terkunci')+'">'+badgeList(c).map(([code,name])=>{
   const won=badges.has(code)
-  return card('<span class="lencana'+(won?' dapat':'')+'">'+badgeImage(code)+'</span>',name,won?'Sudah dapat!':'Bantu '+name+' dulu!')
+  return card('<span class="lencana'+(won?' dapat':'')+'">'+badgeImage(code)+(c.mulai?'':svg('gembok'))+'</span>',name,!c.mulai?'Terkunci':won?'Sudah dapat!':'Bantu '+name+' dulu!')
  }).join('')+'</div>'],
  cara:()=>['Cara Main','<div class="kartu-deret">'
   +card('<i class="kepala"></i>','Anak membaca','Baca keras-keras. Mau dengar? Ketuk pengeras suara.')
@@ -36,11 +37,13 @@ const INFO={
    +'<p class="kredit">'+t.kredit.join('<br>')+'</p>']
  }
 }
-function openInfo(kind){
- const [title,html]=INFO[kind]()
- $('judul-info').textContent=title;$('isi-info').innerHTML=html
+// story hanya dipakai halaman Lencana: cerita yang tombolnya dipilih.
+function openInfo(kind,story=storyNow()){
+ const [title,html]=INFO[kind](story)
+ $('judul-info').innerHTML=title;$('isi-info').innerHTML=html
  $('perbarui').hidden=$('hapus-data').hidden=kind!=='tentang'
- closeSound();infoBoard.showModal()
+ $('tab-lencana').hidden=kind!=='lencana';storyTabs($('tab-lencana'),story,c=>openInfo('lencana',c))
+ closeSound();if(!infoBoard.open)infoBoard.showModal()
 }
 for(const b of document.querySelectorAll('[data-info]'))b.onclick=()=>openInfo(b.dataset.info)
 $('tutup-info').onclick=()=>infoBoard.close()

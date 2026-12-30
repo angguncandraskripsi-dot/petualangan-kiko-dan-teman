@@ -2,7 +2,7 @@
 // Gambar dunia cerita: latar, sprite tokoh dari video Gemini, dan reaksi per kalimat.
 const $=id=>document.getElementById(id)
 const stage=$('panggung'), sky=$('dunia'), world=$('pentas'), scenes=STORY.adegan
-const icons={
+const icons={gembok:'<rect x="14" y="28" width="36" height="28" rx="7" fill="currentColor"/><path d="M21 28v-8a11 11 0 0 1 22 0v8"/>',
  play:'<path fill="currentColor" stroke="none" d="M14 10Q14 3 21 7L55 27Q64 32 55 37L21 57Q14 61 14 54Z"/>',
  layar:'<path d="M23 9H9V23M41 9H55V23M23 55H9V41M41 55H55V41"/>',
  menu:'<path d="M12 18H52M12 32H52M12 46H52"/>',

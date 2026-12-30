@@ -1,10 +1,12 @@
 'use strict'
-// Empat lencana hewan. Lencana didapat setelah mini game hewan itu selesai (record() di tantangan.js),
+// Lencana hewan tiap cerita (tempat bertanda lencana di daftar-cerita.js). Lencana didapat setelah mini game hewan itu selesai (record() di tantangan.js),
 // tersimpan di peramban, dan hanya dihapus oleh MAIN BARU. Tampil di peta dan di ringkasan adegan 6.
-const LENCANA={'03a':['Bebek','bebek'],'03b':['Bubu','bubu'],'05a':['Kura-kura','kurakura'],'05b':['Kuda nil','kudanil']}
+const badgeList=c=>c.tempat.filter(t=>t[3]).map(([kode,nama,gambar])=>[kode[0],nama,gambar.replace(/^kepala\/|\.webp$/g,'')])
+const LENCANA=Object.fromEntries(CERITA.flatMap(badgeList).map(([kode,...isi])=>[kode,isi]))
+const badgesOf=c=>badgeList(c).filter(([kode])=>badges.has(kode)).length
 const LENCANA_SIMPAN='kiko-lencana'
 const badges=new Set(JSON.parse(localStorage.getItem(LENCANA_SIMPAN)||'[]'))
-function badgeImage(code){return '<i style="background-image:url('+root+'kepala/'+LENCANA[code][1]+'.webp)"></i>'}
+function badgeImage(code){const face=LENCANA[code][1];return face?'<i style="background-image:url('+root+'kepala/'+face+'.webp)"></i>':'<i></i>'}
 // Mengembalikan true bila adegan itu memberi lencana.
 function earnBadge(scene){
  const code=scene.split('-')[0]
@@ -13,13 +15,13 @@ function earnBadge(scene){
  return true
 }
 function forgetBadges(){badges.clear();localStorage.removeItem(LENCANA_SIMPAN)}
-// Ringkasan setelah kalimat terakhir adegan 6: bacaan anak (umpan-balik.js), jejak kaki permainan ini, dan empat lencana.
+// Ringkasan setelah kalimat terakhir adegan 6: bacaan anak (umpan-balik.js), jejak kaki permainan ini, dan lencana cerita ini.
 function showSummary(box){
- const total=solved.size*JEJAK_HADIAH,panel=document.createElement('div'),my=session,words=wordList()
+ const total=solved.size*JEJAK_HADIAH,panel=document.createElement('div'),my=session,words=wordList(),story=storyNow(),own=badgeList(story)
  panel.className='ringkasan';panel.setAttribute('role','img')
- panel.setAttribute('aria-label',(words?'Kamu bisa baca '+wordsRead().map(w=>w.suku.replaceAll('·','')).join(', ')+'. ':'')+total+' jejak kaki, '+badges.size+' dari 4 lencana')
+ panel.setAttribute('aria-label',(words?'Kamu bisa baca '+wordsRead().map(w=>w.suku.replaceAll('·','')).join(', ')+'. ':'')+total+' jejak kaki, '+badgesOf(story)+' dari '+own.length+' lencana')
  panel.innerHTML=(words?'<h3>'+STORY.seruan.tamat+'</h3><div class="bacaan">'+words+'</div>':'')+'<div class="hadiah"><div class="jumlah">'+svg('jejak')+'<b>0</b></div>'
-  +Object.keys(LENCANA).map((code,i)=>'<span class="lencana'+(badges.has(code)?' dapat':'')+'" style="--tunda:'+(1.2+i*.35)+'s">'+badgeImage(code)+'</span>').join('')+'</div>'
+  +own.map(([code],i)=>'<span class="lencana'+(badges.has(code)?' dapat':'')+'" style="--tunda:'+(1.2+i*.35)+'s">'+badgeImage(code)+'</span>').join('')+'</div>'
  box.append(panel);confetti(3);if(words)shout('tamat')
  const count=panel.querySelector('b')
  // Jejak kaki dihitung satu per satu, lalu lencana muncul bergantian.

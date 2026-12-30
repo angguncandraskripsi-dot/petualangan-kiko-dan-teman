@@ -1,28 +1,22 @@
 'use strict'
-// Peta perjalanan hutan → sungai → desa (dibuka dari menu).
+// Peta perjalanan tiap cerita (dibuka dari menu).
 // - Tempat yang pernah dibuka disimpan di peramban, jadi peta tetap aktif setelah MAIN LAGI.
 //   Hanya MAIN BARU yang menghapusnya, bersama poin dan lencana.
 // - Jalan yang dilalui pada permainan sekarang digambar sebagai jejak kaki Kiko.
 // - Cabang yang belum pernah dibuka abu-abu dengan tanda tanya.
 // - Simpul hewan yang sudah ditemui berwarna; bintang menyala bila lencananya sudah didapat (lencana.js).
 // - Saat peta dibuka, kepala Kiko berjalan dari tempat sebelumnya ke tempat sekarang.
-const SIMPUL=[
- {kode:['01','02'],nama:'Hutan',gambar:'hutan.png',x:150,y:270},
- {kode:['03a'],nama:'Bebek',gambar:'kepala/bebek.webp',x:440,y:130,hewan:true},
- {kode:['03b'],nama:'Bubu',gambar:'kepala/bubu.webp',x:440,y:410,hewan:true},
- {kode:['04'],nama:'Sungai',gambar:'sungai.png',x:730,y:270},
- {kode:['05a'],nama:'Kura-kura',gambar:'kepala/kurakura.webp',x:1020,y:130,hewan:true},
- {kode:['05b'],nama:'Kuda nil',gambar:'kepala/kudanil.webp',x:1020,y:410,hewan:true},
- {kode:['06'],nama:'Desa',gambar:'desa.png',x:1310,y:270,ibu:true}
-]
+// - Tiga tombol di bawah peta memilih cerita (daftar-cerita.js). Peta cerita yang belum jadi tampil dengan gembok.
+const LETAK=[[150,270],[440,130],[440,410],[730,270],[1020,130],[1020,410],[1310,270]]
+for(const c of CERITA)c.simpul=c.tempat.map(([kode,nama,gambar,lencana],i)=>({kode,nama,gambar,x:LETAK[i][0],y:LETAK[i][1],hewan:!!lencana,ibu:c===CERITA[0]&&i===6}))
+let mapStory=CERITA[0],SIMPUL=mapStory.simpul
 const GARIS=[[0,1],[0,2],[1,3],[2,3],[3,4],[3,5],[4,6],[5,6]]
-const codeOf=s=>s.split('-')[0]
 const PETA_SIMPAN='kiko-peta'
 const opened=new Set(JSON.parse(localStorage.getItem(PETA_SIMPAN)||'[]'))
 // Dipanggil setiap adegan tampil (alur.js).
 function rememberPlace(scene){
  const code=codeOf(scene)
- if(!SIMPUL.some(n=>n.kode.includes(code))||opened.has(code))return
+ if(!CERITA.some(c=>c.simpul.some(n=>n.kode.includes(code)))||opened.has(code))return
  opened.add(code);localStorage.setItem(PETA_SIMPAN,JSON.stringify([...opened]))
 }
 // MAIN BARU: peta kembali kosong.
@@ -38,7 +32,10 @@ function footprints(p,q){
  }
  return out
 }
-function drawMap(){
+function drawMap(story=storyNow()){
+ mapStory=story;SIMPUL=story.simpul
+ const soon=!story.mulai
+ $('nama-peta').textContent='Peta '+story.nama;storyTabs($('tab-peta'),story,drawMap)
  const run=[...trail.map(([s])=>codeOf(s)),codeOf(id)],seen=new Set(run),now=codeOf(id)
  const walked=n=>n.kode.some(k=>seen.has(k)),open=n=>walked(n)||n.kode.some(k=>opened.has(k))
  // Garis tempat Kiko berjalan pada permainan ini: pasangan simpul berurutan di riwayat.
@@ -50,21 +47,21 @@ function drawMap(){
   return '<line x1="'+p.x+'" y1="'+p.y+'" x2="'+q.x+'" y2="'+q.y+'" class="'+(open(p)&&open(q)?'pernah':'')+'"/>'
  }).join('')
  const animals=SIMPUL.filter(n=>n.hewan),won=n=>badges.has(n.kode[0])
- $('lencana-peta').innerHTML=animals.map(n=>'<i class="'+(won(n)?'dapat':'')+'" title="'+n.nama+'"></i>').join('')
- $('lencana-peta').setAttribute('aria-label','Lencana '+badges.size+' dari '+animals.length)
+ $('lencana-peta').innerHTML=soon?chipSoon():animals.map(n=>'<i class="'+(won(n)?'dapat':'')+'" title="'+n.nama+'"></i>').join('')
+ $('lencana-peta').setAttribute('aria-label',soon?'Segera hadir':'Lencana '+animals.filter(won).length+' dari '+animals.length)
  // Simpul yang sudah terbuka bisa diketuk untuk pindah ke adegan itu; simpul lain terkunci.
  const nodes=SIMPUL.map(n=>{
   const code=[...n.kode].reverse().find(k=>seen.has(k)||opened.has(k))
   return '<button class="simpul'+(open(n)?' lewat':' kunci')+(walked(n)?' kini-jalan':'')+(n.kode.includes(now)?' kini':'')+'" style="left:'+n.x+'px;top:'+n.y+'px"'
   +(open(n)?' data-kode="'+code+'" aria-label="Ke '+n.nama+'"':' disabled aria-label="'+n.nama+' belum terbuka"')+'>'
-  +'<span style="background-image:url('+root+n.gambar+')"></span><b>'+n.nama+'</b>'
+  +'<span'+(n.gambar?' style="background-image:url('+root+n.gambar+')"':'')+'></span><b>'+n.nama+'</b>'
   +(n.ibu?'<i style="background-image:url('+root+'kepala/ibu.webp)"></i>':'')
   +(n.hewan&&won(n)?'<em class="bintang" aria-hidden="true"></em>':'')
-  +(open(n)?'':'<em class="tanya" aria-hidden="true">?</em>')+'</button>'
+  +(open(n)?'':'<em class="tanya" aria-hidden="true">'+(soon?svg('gembok'):'?')+'</em>')+'</button>'
  }).join('')
  $('jalur').innerHTML='<svg viewBox="0 0 1460 540" aria-hidden="true"><defs><symbol id="tapak" viewBox="-12 -14 24 28" width="24" height="28" x="-12" y="-14">'
   +'<ellipse cx="0" cy="4" rx="7" ry="8"/><circle cx="-7" cy="-7" r="3.2"/><circle cx="0" cy="-10" r="3.2"/><circle cx="7" cy="-7" r="3.2"/></symbol></defs>'
-  +lines+'</svg>'+nodes+'<img class="kiko-peta" src="'+root+'kepala/kiko.webp" alt="Kiko di sini">'
+  +lines+'</svg>'+nodes+'<img class="kiko-peta" src="'+root+'kepala/'+story.gambar+'.webp" alt="'+story.nama+' di sini">'
  walkKiko(run.map(nodeOf).filter(i=>i>=0))
 }
 // Kepala Kiko berjalan dari tempat sebelumnya ke tempat sekarang.

@@ -24,8 +24,8 @@ function shout(kind){
  cheer.play().catch(e=>{if(e.name!=='AbortError')cheer.onended?.()})
 }
 function dropVoice(){voice.pause();$('dengar').hidden=true;$('dengar').classList.remove('berbunyi')}
-// Setelah menu ditutup saat papan pilihan tampil, kalimatnya tidak diulang tetapi tetap bisa didengar.
-function restoreVoice(){if(voiceLine){voiceLine.token=track;$('dengar').hidden=false}}
+// Saat papan pilihan tampil, juga setelah menu ditutup, kalimatnya tidak diulang tetapi tetap bisa didengar.
+function restoreVoice(){if(voiceLine){voiceLine.token=track;voiceLine.playing=false;$('dengar').hidden=false}}
 // Menyelesaikan kalimat satu kali. Bila papan pilihan sudah tampil, giliran tidak dijalankan lagi.
 function endVoice(v){
  if(!v.playing)return

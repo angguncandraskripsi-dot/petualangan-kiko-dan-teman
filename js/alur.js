@@ -43,10 +43,10 @@ function sweep(parts,token,seconds,clock,done,starts){
  }
  step()
 }
-// Papan pilihan muncul sendiri setelah kalimat terakhir selesai menyala, karena papannya sudah menunggu ketukan.
+// Kalimat terakhir juga menunggu panah pada mode Manual; sesudahnya papan pilihan tampil.
 function read(){
  const k=scenes[id].kalimat[line],key=id.split('-')[0]+'-'+String(line+1).padStart(2,'0')
- if(choicesHere())speak(k,key,null,()=>later(next,JEDA-UTUH));else speak(k,key,next,null,JEDA-UTUH)
+ speak(k,key,next,null,JEDA-UTUH)
 }
 // Menampilkan satu kalimat (cerita atau mini game) untuk dibaca anak. Suku kata menyala sebagai penuntun, tanpa suara.
 // key: nama suara kalimat itu, yang berbunyi selama tombol pengeras suara menyala (suara-kalimat.js).
@@ -102,7 +102,7 @@ function showChoices(options){
   b.onclick=()=>leave(x-(kiko?.x??x),dest);box.append(b)
  })
  if(id==='06-desa'){showSummary(box);clearProgress()}
- stage.classList.add('memilih')
+ stage.classList.add('memilih');restoreVoice()
 }
 function showLine(){
  const a=scenes[id]

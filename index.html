@@ -8,11 +8,11 @@
 <link rel="preload" as="image" href="assets/images/hutan.png">
 <link rel="preload" as="image" href="assets/images/muka-menangis.webp" fetchpriority="high">
 <link rel="stylesheet" href="css/kiko.css?v=8eeea901">
-<link rel="stylesheet" href="css/gerak.css?v=9b135b17">
-<link rel="stylesheet" href="css/peta.css?v=f4c56ac5">
+<link rel="stylesheet" href="css/gerak.css?v=7a730ced">
+<link rel="stylesheet" href="css/peta.css?v=001d1d9e">
 <link rel="stylesheet" href="css/tantangan.css?v=68e17b82">
 <link rel="stylesheet" href="css/umpan-balik.css?v=ead9b748">
-<link rel="stylesheet" href="css/beranda.css?v=a880d130">
+<link rel="stylesheet" href="css/beranda.css?v=5c10f667">
 <link rel="stylesheet" href="css/maju.css?v=20e58094">
 <link rel="stylesheet" href="css/cerita.css?v=8111f472">
 <link rel="stylesheet" href="css/sampul.css?v=28558913">
@@ -33,6 +33,7 @@
     <button class="guru" data-info="cara">Cara Main</button>
     <button class="guru" data-info="tujuan">Tujuan</button>
     <button class="guru" data-info="tentang">Tentang</button>
+    <button id="ke-sampul" aria-label="Kembali ke halaman pembuka"></button>
   </section>
   <section id="pilih-cerita" aria-labelledby="judul-pilih">
     <h2 id="judul-pilih">Pilih cerita</h2>
@@ -76,9 +77,9 @@
   <div id="tirai" aria-hidden="true"></div>
   <div id="pesan" role="status"></div>
   <dialog id="peta" aria-labelledby="judul-peta">
-    <h2 id="judul-peta">Peta <span id="lencana-peta" role="img"></span></h2>
+    <h2 id="judul-peta"><span id="nama-peta"></span> <span id="lencana-peta" role="img"></span></h2>
     <div id="jalur"></div>
-    <button class="kuning" id="tutup-peta">Tutup</button>
+    <div class="baris-cerita"><div id="tab-peta" class="tab-deret" role="group" aria-label="Pilih peta cerita"></div><button id="tutup-peta">Tutup</button></div>
   </dialog>
   <dialog id="konfirmasi" aria-labelledby="judul-konfirmasi">
     <h2 id="judul-konfirmasi"></h2>
@@ -88,7 +89,7 @@
   <dialog id="info" aria-labelledby="judul-info">
     <h2 id="judul-info"></h2>
     <div id="isi-info"></div>
-    <div class="tombol-info"><button id="perbarui">Perbarui game</button><button id="hapus-data">Hapus data main</button><button class="kuning" id="tutup-info">Tutup</button></div>
+    <div class="tombol-info"><div id="tab-lencana" class="tab-deret" role="group" aria-label="Pilih lencana cerita"></div><button id="perbarui">Perbarui game</button><button id="hapus-data">Hapus data main</button><button class="kuning" id="tutup-info">Tutup</button></div>
   </dialog>
   <section id="muat" aria-label="Memuat cerita">
     <div id="muat-bar" role="progressbar" aria-label="Memuat" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="muat-isi"></div><img src="assets/images/kepala/kiko.webp" alt=""></div>
@@ -99,7 +100,7 @@
     <button id="masuk" class="kuning" hidden>MAIN</button>
   </section>
 </main>
-<script src="story.js?v=d3d4804b"></script><script src="js/klip.js?v=b06c539f"></script><script src="js/sfx.js?v=7f4dcf98"></script><script src="js/kiko.js?v=5bae8d74"></script><script src="js/adegan3.js?v=83244e89"></script>
+<script src="story.js?v=d3d4804b"></script><script src="js/klip.js?v=b06c539f"></script><script src="js/sfx.js?v=7f4dcf98"></script><script src="js/kiko.js?v=7defe7dd"></script><script src="js/adegan3.js?v=83244e89"></script>
   <script src="js/adegan4.js?v=d9ffb7d7"></script>
-  <script src="js/adegan5.js?v=8f299e37"></script><script src="js/adegan6.js?v=4e1aee80"></script><script src="js/lencana.js?v=8030122e"></script><script src="js/tantangan.js?v=1be121aa"></script><script src="js/umpan-balik.js?v=bfbd7168"></script><script src="js/simpan.js?v=50976a04"></script><script src="js/daftar-suara.js?v=d8eec3c3"></script><script src="js/suara-kalimat.js?v=c7b8f693"></script><script src="js/konfeti.js?v=cde6ecdc"></script><script src="js/maju.js?v=f51a9dd9"></script><script src="js/alur.js?v=907914ff"></script><script src="js/menu.js?v=295fcf53"></script><script src="js/peta.js?v=f7d470fc"></script><script src="js/suara-menu.js?v=a6da1a23"></script><script src="js/musik.js?v=7ff69bc4"></script><script src="js/suara.js?v=49d5a429"></script><script src="js/tentang.js?v=0f62f30e"></script><script src="js/tangis.js?v=95ad2db3"></script><script src="js/cerita.js?v=77858183"></script><script src="js/beranda.js?v=5e6a4fc7"></script><script src="js/reset.js?v=786004d2"></script><script src="js/muat.js?v=82e0680e"></script><script src="js/sampul.js?v=e0adf0d1"></script>
+  <script src="js/adegan5.js?v=8f299e37"></script><script src="js/adegan6.js?v=4e1aee80"></script><script src="js/daftar-cerita.js?v=be96fea5"></script><script src="js/lencana.js?v=90914843"></script><script src="js/tantangan.js?v=1be121aa"></script><script src="js/umpan-balik.js?v=bfbd7168"></script><script src="js/simpan.js?v=50976a04"></script><script src="js/daftar-suara.js?v=d8eec3c3"></script><script src="js/suara-kalimat.js?v=5c1bbc65"></script><script src="js/konfeti.js?v=cde6ecdc"></script><script src="js/maju.js?v=5cd9b10c"></script><script src="js/alur.js?v=9b136eac"></script><script src="js/menu.js?v=295fcf53"></script><script src="js/peta.js?v=b757cfa1"></script><script src="js/suara-menu.js?v=a6da1a23"></script><script src="js/musik.js?v=35463346"></script><script src="js/suara.js?v=49d5a429"></script><script src="js/tentang.js?v=0f62f30e"></script><script src="js/tangis.js?v=95ad2db3"></script><script src="js/cerita.js?v=ebb83fc8"></script><script src="js/beranda.js?v=aa224f06"></script><script src="js/reset.js?v=786004d2"></script><script src="js/muat.js?v=82e0680e"></script><script src="js/sampul.js?v=405deaa1"></script>
 </body></html>
